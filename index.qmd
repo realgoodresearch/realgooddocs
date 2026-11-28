@@ -6,6 +6,7 @@ format:
     css: index.css
 listing:
   type: grid
+  fields: [title, description, image]
   sort: false
   contents:
     - books/sampling-frames/overview.qmd

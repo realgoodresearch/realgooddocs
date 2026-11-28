@@ -2,6 +2,7 @@
 title: "The clusterComposer approach for generating automated spatial sampling frames"
 description: "A look at the inner workings of clusterComposer through a step-by-step guide."
 image: "resources/cluster-composer-introduction-hero.png"
+author: "Claire Dooley"
 date: last-modified
 date-format: "D MMM YYYY, HH:mm:ss"
 format:
