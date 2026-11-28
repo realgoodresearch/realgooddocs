@@ -70,9 +70,9 @@ website:
         - text: "Table of Contents"
           href: books/sampling-frames/toc.qmd
         - text: "clusterComposer Approach"
-          href: books/sampling-frames/cluster_composer.qmd
+          href: books/sampling-frames/cluster_composer_introduction.qmd
         - text: "Getting started with clusterComposer"
-          href: books/sampling-frames/data_processing_general.qmd
+          href: books/sampling-frames/cluster_composer_tutorial_getting_started.qmd
         - text: "Data Prep for Gaza"
           href: books/sampling-frames/data_processing_gaza.qmd
     - id: tent-mapping-sidebar

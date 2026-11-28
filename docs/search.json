@@ -326,13 +326,63 @@
     ]
   },
   {
-    "objectID": "books/sampling-frames/data_processing_general.html",
-    "href": "books/sampling-frames/data_processing_general.html",
-    "title": "Input Data",
-    "section": "",
-    "text": "Something similar to clusterComposer vignette.",
+    "objectID": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#load-packages",
+    "href": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#load-packages",
+    "title": "Creating Sampling Frames using clusterComposer",
+    "section": "Load packages",
+    "text": "Load packages\nHere we load clusterCompser as well as the sf package for reading and plotting spatial data\n\nlibrary(clusterComposer)\nlibrary(sf)",
     "crumbs": [
-      "Input Data"
+      "Getting started with clusterComposer"
+    ]
+  },
+  {
+    "objectID": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#locate-the-example-data-files",
+    "href": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#locate-the-example-data-files",
+    "title": "Creating Sampling Frames using clusterComposer",
+    "section": "Locate the example data files",
+    "text": "Locate the example data files\nThe code below stores the file path to the existing data saved in the clusterComposer R package folders.\n\nextdata_path &lt;- system.file(\"extdata\", package = \"clusterComposer\")",
+    "crumbs": [
+      "Getting started with clusterComposer"
+    ]
+  },
+  {
+    "objectID": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#locate-the-directory-for-output-files",
+    "href": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#locate-the-directory-for-output-files",
+    "title": "Creating Sampling Frames using clusterComposer",
+    "section": "Locate the directory for output files",
+    "text": "Locate the directory for output files\nEdit the below code so that the object output_dir contains the desired folder you would like your sampling frame output files to be saved. The second chunk of code creates a folder called “output”, in your chosen location, if it doesn’t already exist.\n\n# Set the directory in which you would like output files to be saved.\noutput_dir &lt;- \"\"\n\n\n# Create the output folder within this directory if it does not already exist.\noutput_path &lt;- file.path(output_dir, \"output\")\ndir.create(output_path, recursive = TRUE, showWarnings = FALSE)",
+    "crumbs": [
+      "Getting started with clusterComposer"
+    ]
+  },
+  {
+    "objectID": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#section-a-regular-road-network-layout-with-buildings-arranged-in-clearly-defined-blocks",
+    "href": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#section-a-regular-road-network-layout-with-buildings-arranged-in-clearly-defined-blocks",
+    "title": "Creating Sampling Frames using clusterComposer",
+    "section": "Section A: regular road network layout with buildings arranged in clearly defined blocks",
+    "text": "Section A: regular road network layout with buildings arranged in clearly defined blocks\nRead in the section boundary and buildings data, then plot them.\n\nAOI_A &lt;- st_read(file.path(extdata_path, \"sectionA.gpkg\"))\nbf_A &lt;- st_read(file.path(extdata_path, \"bfsA.gpkg\"))\n\nplot(st_geometry(AOI_A), border = \"red\", lwd = 2)\nplot(st_geometry(bf_A), add = TRUE, col = \"grey70\", border = \"grey40\")\n\n\n\n\n\n\n\n\n\n\nSection A has a regular grid-like arrangement of blocks of buildings.\nNext, run clusterComposer for Section A.\n\nclusterComposer(\n  aoi = AOI_A,\n  bf_file_path = file.path(extdata_path, \"bfsA.gpkg\"),\n  run_id = \"guatemala_sectionA\",\n  output_file_path = output_path,\n  n_cores = 1\n)\n\nIn these examples, we run clusterComposer separately on each section (spatial area) and examine the results. When multiple sections are processed in a single run, clusterComposer can use parallel processing, with different sections processed simultaneously by different computing cores. Therefore, we generally recommend using the total number of available cores minus one, although fewer cores can be used. Here, only one section is processed at a time, so we use one core (n_cores = 1).\nNow we can read in and plot the sampling frame boundaries produced for Section A. Note that clusterComposer saves files using the run_id followed by _clusters.gpkg. In this example, the file saved is guatemala_sectionA_clusters.gpkg.\n\n# Plot the building footprints.\nplot(\n  st_geometry(bf_A),\n  col = \"grey70\",\n  border = \"grey40\",\n  main = \"Section A sampling frame boundaries\"\n)\n\n# Read in the sampling frame units and add them to the plot.\nsectionA_boundaries &lt;- st_read(\n  file.path(output_path, \"guatemala_sectionA_clusters.gpkg\")\n)\nplot(\n  st_geometry(sectionA_boundaries),\n  add = TRUE,\n  col = NA,\n  border = \"blue\",\n  lwd = 2\n)\n\n\n\n\n\n\n\n\n\n\nNow, plot the population sizes of the clusters.\n\n# clusterComposer calculates the population size for the final cluster\n# boundaries and saves these values in a column called \"pop\".\nplot(\n  sectionA_boundaries[, \"pop\"],\n  main = \"Section A population size per cluster\"\n)\n\n\n\n\n\n\n\n\n\n\nFor comparisons across output sampling frames, it is easier to use standardised population bands and colour coding. Let’s re-plot the population per cluster for Section A.\n\nsectionA_boundaries$pop_band &lt;- cut(\n  sectionA_boundaries[[\"pop\"]],\n  breaks = c(-Inf, 50, 100, 150, 200, 250, 300, 350, Inf),\n  labels = c(\n    \"≤50\", \"51–100\", \"101–150\", \"151–200\",\n    \"201–250\", \"251–300\", \"301–350\", \"&gt;350\"\n  ),\n  include.lowest = TRUE\n)\n\nplot(\n  sectionA_boundaries[\"pop_band\"],\n  pal = c(\n    \"#ffffcc\", \"#d9f0a3\", \"#addd8e\", \"#78c679\",\n    \"#41ab5d\", \"#238443\", \"#006837\", \"#004529\"\n  ),\n  main = \"Section A population size per cluster\"\n)\n\n\n\n\n\n\n\n\n\n\nclusterComposer has a default target population per cluster of 250 people. In our Section A example, clusterComposer has successfully generated clusters with populations that are mostly close to this target. clusterComposer also has default settings for the maximum and minimum population size per cluster, which govern the range in population sizes across clusters. We will show some results for different population parameters later. First, let’s look at two other example urban layouts.",
+    "crumbs": [
+      "Getting started with clusterComposer"
+    ]
+  },
+  {
+    "objectID": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#section-b-buildings-arranged-in-a-regular-pattern-within-a-more-irregular-road-network",
+    "href": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#section-b-buildings-arranged-in-a-regular-pattern-within-a-more-irregular-road-network",
+    "title": "Creating Sampling Frames using clusterComposer",
+    "section": "Section B: buildings arranged in a regular pattern within a more irregular road network",
+    "text": "Section B: buildings arranged in a regular pattern within a more irregular road network\nRead in the data, plot the section, then run clusterComposer for Section B using the default population settings (target = 250 people; max = 350 people; min 150 people).\n\n# Read in the data.\nAOI_B &lt;- st_read(file.path(extdata_path, \"sectionB.gpkg\"))\nbf_B &lt;- st_read(file.path(extdata_path, \"bfsB.gpkg\"))\n\n# Plot the inputs.\nplot(st_geometry(AOI_B), border = \"red\", lwd = 2)\nplot(st_geometry(bf_B), add = TRUE, col = \"grey70\", border = \"grey40\")\n\nclusterComposer(\n  aoi = AOI_B,\n  bf_file_path = file.path(extdata_path, \"bfsB.gpkg\"),\n  run_id = \"guatemala_sectionB\",\n  output_file_path = output_path,\n  n_cores = 1\n)\n\n\n\n\n\n\n\n\n\n\nPlot the results.\n\n# Plot the building footprints.\nplot(\n  st_geometry(bf_B),\n  col = \"grey70\",\n  border = \"grey40\",\n  main = \"Section B sampling frame boundaries\"\n)\n\n# Read in the sampling frame units and add them to the plot.\nsectionB_boundaries &lt;- st_read(\n  file.path(output_path, \"guatemala_sectionB_clusters.gpkg\")\n)\nplot(\n  st_geometry(sectionB_boundaries),\n  add = TRUE,\n  col = NA,\n  border = \"blue\",\n  lwd = 2\n)\n\n\n\n\n\n\n\n\n\n\n\n# Plot population per cluster.\nsectionB_boundaries$pop_band &lt;- cut(\n  sectionB_boundaries[[\"pop\"]],\n  breaks = c(-Inf, 50, 100, 150, 200, 250, 300, 350, Inf),\n  labels = c(\n    \"≤50\", \"51–100\", \"101–150\", \"151–200\",\n    \"201–250\", \"251–300\", \"301–350\", \"&gt;350\"\n  ),\n  include.lowest = TRUE\n)\n\nplot(\n  sectionB_boundaries[\"pop_band\"],\n  pal = c(\n    \"#ffffcc\", \"#d9f0a3\", \"#addd8e\", \"#78c679\",\n    \"#41ab5d\", \"#238443\", \"#006837\", \"#004529\"\n  ),\n  main = \"Section B population size per cluster\"\n)\n\n\n\n\n\n\n\n\n\n\nWe see that eight of the nine clusters meet the desired population range of 150-350 people. One cluster has a population size slightly below the 150 minimum.",
+    "crumbs": [
+      "Getting started with clusterComposer"
+    ]
+  },
+  {
+    "objectID": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#section-c-an-irregular-layout-with-variation-in-building-size-and-arrangement",
+    "href": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#section-c-an-irregular-layout-with-variation-in-building-size-and-arrangement",
+    "title": "Creating Sampling Frames using clusterComposer",
+    "section": "Section C: an irregular layout with variation in building size and arrangement",
+    "text": "Section C: an irregular layout with variation in building size and arrangement\nRead in the data, plot the section, then run clusterComposer for Section C using the default population settings (target = 250 people; max = 350 people; min 150 people).\n\n# Read in the data.\nAOI_C &lt;- st_read(file.path(extdata_path, \"sectionC.gpkg\"))\nbf_C &lt;- st_read(file.path(extdata_path, \"bfsC.gpkg\"))\n\n# Plot the inputs.\nplot(st_geometry(AOI_C), border = \"red\", lwd = 2)\nplot(st_geometry(bf_C), add = TRUE, col = \"grey70\", border = \"grey40\")\n\nclusterComposer(\n  aoi = AOI_C,\n  bf_file_path = file.path(extdata_path, \"bfsC.gpkg\"),\n  run_id = \"guatemala_sectionC\",\n  output_file_path = output_path,\n  n_cores = 1\n)\n\n\n\n\n\n\n\n\n\n\nPlot the results.\n\n# Plot the building footprints.\nplot(\n  st_geometry(bf_C),\n  col = \"grey70\",\n  border = \"grey40\",\n  main = \"Section C sampling frame boundaries\"\n)\n\n# Read in the sampling frame units and add them to the plot.\nsectionC_boundaries &lt;- st_read(\n  file.path(output_path, \"guatemala_sectionC_clusters.gpkg\")\n)\nplot(\n  st_geometry(sectionC_boundaries),\n  add = TRUE,\n  col = NA,\n  border = \"blue\",\n  lwd = 2\n)\n\n\n\n\n\n\n\n\n\n\n\n# Plot population per cluster.\nsectionC_boundaries$pop_band &lt;- cut(\n  sectionC_boundaries[[\"pop\"]],\n  breaks = c(-Inf, 50, 100, 150, 200, 250, 300, 350, Inf),\n  labels = c(\n    \"≤50\", \"51–100\", \"101–150\", \"151–200\",\n    \"201–250\", \"251–300\", \"301–350\", \"&gt;350\"\n  ),\n  include.lowest = TRUE\n)\n\nplot(\n  sectionC_boundaries[\"pop_band\"],\n  pal = c(\n    \"#ffffcc\", \"#d9f0a3\", \"#addd8e\", \"#78c679\",\n    \"#41ab5d\", \"#238443\", \"#006837\", \"#004529\"\n  ),\n  main = \"Section C population size per cluster\"\n)\n\n\n\n\n\n\n\n\n\n\nIn this example, eight clusters were generated and all have population within the desired range of 150-350 people.",
+    "crumbs": [
+      "Getting started with clusterComposer"
     ]
   },
   {
@@ -427,7 +477,7 @@
     "href": "books/sampling-frames/toc.html",
     "title": "Table of Contents",
     "section": "",
-    "text": "Automated Spatial Sampling Frames\n\n\nAn overview of approaches being developed by researchers at RGR to fill data gaps in survey sampling frames and census frames.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe clusterComposer approach for generating automated spatial sampling frames\n\n\nA look at the inner workings of clusterComposer through a step-by-step guide.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCreating Sampling Frames using clusterComposer\n\n\nExplore how clusterComposer performs at creating sampling frames for different urban layouts and for different target clusters sizes. This chapter is in the style of a tutorial aimed at getting users started with creating frames.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPreparing data for generating spatial frames in Gaza\n\n\nWhere conventional building footprints do not adequately represent inhabited locations, additional data are needed to create accurate spatial sampling frames. This tutorial prepares an input dataset that reflects the current distribution of Gaza’s population, including people living in tents and areas affected by building damage or destruction. The resulting dataset is used with clusterComposer to generate a spatial sampling frame.\n\n\n\n\n\n\n\n\nNo matching items",
+    "text": "Automated Spatial Sampling Frames\n\n\n\nAn overview of approaches being developed by researchers at RGR to fill data gaps in survey sampling frames and census frames.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe clusterComposer approach for generating automated spatial sampling frames\n\n\n\nA look at the inner workings of clusterComposer through a step-by-step guide.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCreating Sampling Frames using clusterComposer\n\n\n\nExplore how clusterComposer performs at creating sampling frames for different urban layouts and for different target clusters sizes. This chapter is in the style of a tutorial aimed at getting users started with creating frames.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPreparing data for generating spatial frames in Gaza\n\n\n\nWhere conventional building footprints do not adequately represent inhabited locations, additional data are needed to create accurate spatial sampling frames. This tutorial prepares an input dataset that reflects the current distribution of Gaza’s population, including people living in tents and areas affected by building damage or destruction. The resulting dataset is used with clusterComposer to generate a spatial sampling frame.\n\n\n\n\n\n\n\n\nNo matching items",
     "crumbs": [
       "Table of Contents"
     ]
@@ -483,93 +533,53 @@
     ]
   },
   {
-    "objectID": "books/sampling-frames/data_processing_gaza.html#remove-buildings-identified-as-having-no-housing-units-due-to-destructiondamage",
-    "href": "books/sampling-frames/data_processing_gaza.html#remove-buildings-identified-as-having-no-housing-units-due-to-destructiondamage",
-    "title": "Input Data for Gaza",
-    "section": "5. Remove buildings identified as having no housing units due to destruction/damage",
-    "text": "5. Remove buildings identified as having no housing units due to destruction/damage\nCalculate the updated number of housing units and remove buildings with no remaining housing units.\n\n# omit blds with no housing units\nbld_points$HU_update &lt;- bld_points$HU_tot - bld_points$HU_damaged_14\nbld_points &lt;- bld_points[bld_points$HU_update &gt; 0, ]",
+    "objectID": "books/sampling-frames/data_processing_gaza.html#calculate-housing-units-per-building",
+    "href": "books/sampling-frames/data_processing_gaza.html#calculate-housing-units-per-building",
+    "title": "Preparing data for generating spatial frames in Gaza",
+    "section": "5. Calculate housing units per building",
+    "text": "5. Calculate housing units per building\nThe buildings data here contains a column HU_tot which gives the original number of housing units in a building. The dataset also contain an estimate of the number of housing units per building that are damaged in HU_damaged_14. Calculate the original number minus those damaged to obtain an estimate of remaining housing units per building.\n\n# if original number of housing units is NA, assume this means 0\nbld_points$HU_tot[is.na(bld_points$HU_tot)] &lt;- 0\n# if number of housing units damaged is NA, assume this means 0 units have been damaged\nbld_points$HU_damaged_14[is.na(bld_points$HU_damaged_14)] &lt;- 0\n# calculate to remaining housing units associated with each building point\nbld_points$hu_update &lt;- bld_points$HU_tot - bld_points$HU_damaged_14",
     "crumbs": [
-      "Input Data for Gaza"
+      "Data Prep for Gaza"
     ]
   },
   {
-    "objectID": "books/sampling-frames/data_processing_gaza.html#prepare-the-building-and-tent-input",
-    "href": "books/sampling-frames/data_processing_gaza.html#prepare-the-building-and-tent-input",
-    "title": "Input Data for Gaza",
-    "section": "6. Prepare the building and tent input",
-    "text": "6. Prepare the building and tent input\nCombine the building and tent locations into a single spatial object. Each point is buffered by two metres to create the polygon geometries required by clusterComposer. It may be useful to have different buffers for buildings and tents in which case st_zm() and st_buffer() can be applied separately to the buildings and tents, followed by the step to bring them into the same object.\nFor this example, every building or tent is assigned a population of five. This could be replaced with an appropriate population estimate before producing a final sampling frame.\n\n# save all points into one gpgk\nbf &lt;- st_sf(geometry = c(st_geometry(bld_points), st_geometry(tent_points)))\nbf &lt;- st_zm(bf, drop = TRUE)\nbf &lt;- st_buffer(bf, 2)\nbf$pop_building &lt;- 5\n# save as gpkg\n#st_write(bf,paste0(data_dir,cc_input_path,\"bld_tent_points.gpkg\"),delete_dsn=TRUE)\n\nThe final st_write() line is commented out. Remove the initial # when ready to save the prepared input as a GeoPackage.",
+    "objectID": "books/sampling-frames/data_processing_gaza.html#convert-building-and-tent-point-locations-into-spatial-polygons",
+    "href": "books/sampling-frames/data_processing_gaza.html#convert-building-and-tent-point-locations-into-spatial-polygons",
+    "title": "Preparing data for generating spatial frames in Gaza",
+    "section": "6. Convert building and tent point locations into spatial polygons",
+    "text": "6. Convert building and tent point locations into spatial polygons\nBuffer building points by 5 metres and tent points by 2 metres to create the polygon geometries required by clusterComposer. Combine these into a single spatial object.\n\n# buffer building points\nbld_polys &lt;- st_buffer(bld_points, 5)\n# buffer tent points\ntent_polys &lt;- st_buffer(tent_points, 2)\n\n# bring building and tent polygons into one object\n\n# note we use the column name \"pop_building\" because this is what the clusterComposer function expects, but we'll put count of dwellings per building here\n# specify one housing unit per tent\ntent_polys$pop_building &lt;- 1 \n# rename the column in the building points \nnames(bld_polys)[names(bld_polys)==\"hu_update\"] &lt;- \"pop_building\"\n# rename the buildings geometry column to match that for the tents object\nnames(bld_polys)[names(bld_polys) == attr(bld_polys, \"sf_column\")] &lt;- \"geom\"\nattr(bld_polys, \"sf_column\") &lt;- \"geom\"\n\n# put buildings and tents in the same object, include number of housing units\ndwellings &lt;- rbind(bld_polys[,\"pop_building\"],tent_polys[,\"pop_building\"])\n\nNext, we save the complete dwellings object, covering the full area for which building and tent locations are available. As this object may contain a large number of points, the resulting file can be substantial and may take time to save. Consider subsetting the data to the required area before saving.\n\n# save as gpkg\nst_write(dwellings,paste0(data_dir,cc_input_path,\"dwelling_buffered_points.gpkg\"),delete_dsn=TRUE)",
     "crumbs": [
-      "Input Data for Gaza"
+      "Data Prep for Gaza"
     ]
   },
   {
-    "objectID": "books/sampling-frames/data_processing_gaza.html#select-area-for-sampling-frame",
-    "href": "books/sampling-frames/data_processing_gaza.html#select-area-for-sampling-frame",
-    "title": "Input Data for Gaza",
-    "section": "7. Select area for sampling frame",
-    "text": "7. Select area for sampling frame\nNote that while clusterComposer is still under development, we recommend generating sampling frames for specific areas rather than whole regions.\nSelect the Deir al Balah area at administrative unit level 3 (ADM3). Columns are also created to store the number of buildings and tents in each section.\n\n# test for Deir al Balah\naoi &lt;- admin[admin$ADM3_EN == \"Deir al Balah\", ]\naoi$section_id &lt;- 1:nrow(aoi)\naoi$bf_count &lt;- 0L\naoi$tent_count &lt;- 0L",
+    "objectID": "books/sampling-frames/data_processing_gaza.html#select-area-for-the-sampling-frame",
+    "href": "books/sampling-frames/data_processing_gaza.html#select-area-for-the-sampling-frame",
+    "title": "Preparing data for generating spatial frames in Gaza",
+    "section": "7. Select area for the sampling frame",
+    "text": "7. Select area for the sampling frame\nWhile clusterComposer is still under development, we recommend generating sampling frames for specific areas and examine outputs before creating frames for large regions.\nSelect the Deir al Balah area at administrative unit level 3 (ADM3).\n\n# test for Deir al Balah\naoi_initial &lt;- admin[admin$ADM3_EN == \"Deir al Balah\", ]\naoi_initial$section_id &lt;- 1:nrow(aoi_initial)",
     "crumbs": [
-      "Input Data for Gaza"
+      "Data Prep for Gaza"
     ]
   },
   {
-    "objectID": "books/sampling-frames/data_processing_gaza.html#count-buildings-and-tents-within-each-section",
-    "href": "books/sampling-frames/data_processing_gaza.html#count-buildings-and-tents-within-each-section",
-    "title": "Input Data for Gaza",
-    "section": "8. Count buildings and tents within each section",
-    "text": "8. Count buildings and tents within each section\nCount the buildings and tents locations intersecting each area-of-interest section. The total number of points and an indicative population are then calculated.\n\n# number of buildings and tents per section\nfor (section in 1:nrow(aoi)) {\n  aoi$bf_count[section] &lt;- lengths(st_intersects(aoi[section, ], bld_points))\n  aoi$tent_count[section] &lt;- lengths(st_intersects(aoi[section, ], tent_points))\n}\n# clusterComposer runs best on less than 1000 buildings\naoi$tot_points &lt;- (aoi$bf_count + aoi$tent_count)\n# assuming 5 people per point just for testing purposes\naoi$tot_pop &lt;- aoi$tot_points * 5",
+    "objectID": "books/sampling-frames/data_processing_gaza.html#create-suitable-sections-within-the-area-of-interest",
+    "href": "books/sampling-frames/data_processing_gaza.html#create-suitable-sections-within-the-area-of-interest",
+    "title": "Preparing data for generating spatial frames in Gaza",
+    "section": "8. Create suitable sections within the area of interest",
+    "text": "8. Create suitable sections within the area of interest\nWe now want to focus on creating reasonable areal units that clusterComposer can efficiently process.\nFirst, we count the dwelling locations intersecting each section within the area of interest. Note, this is just counting the number of dwelling locations not the number of housing units as we are more interested in the amount of polygons inside our large units, rather than population as it is the spatial processing that is computationally intensive.\n\n# omit dwellings with zero housing units\ndwellings &lt;- dwellings[!dwellings$pop_building==0,]\n# number of buildings and tents per section\naoi_initial$dwelling_count &lt;- lengths(sf::st_intersects(aoi_initial, dwellings))\n\nPlot the counts of dwellings across the units within the area of interest.\n\n# look at column names\nnames(aoi_initial)\n# plot using an appropriate column name\nplot(aoi_initial[,\"dwelling_count\"],\n     pal = function(n) hcl.colors(n, palette=\"Terrain\",rev=\"TRUE\"),\n     main=\"Counts of occupied dwellings per admin unit\")\n# we can look at the full list the counts of dwellings per section \nsort(aoi_initial$dwelling_count)\n\n\n\n\n\n\n\n\n\n\nIn this example, the range in counts of dwellings per section is 462 to 11,453.\nNext, we want to identify and divide large sections. Start by selecting sections containing more than 2000 dwelling locations and cut these up into smaller sections using roads data.\nTo achieve this, the road geometries and area boundaries are combined, noded, and polygonised to create smaller subsections.\n\n# we don't want to use all the roads for this step as this would create many very small sections so subset to major roads\nroads_major &lt;- roads[roads$highway %in% c(\"trunk_link\",\"trunk\",\"tertiary_link\",\"tertiary\",\"secondary_link\",\"secondary\",\"primary_link\",\"primary\",\"motorway_link\",\"motorway\"),] \n# split areas with more than 800 buildings/tents using roads, prior to running cluster composer\naoi_big &lt;- aoi_initial[aoi_initial$dwelling_count &gt; 2000, ]\nroads_aoi &lt;- st_intersection(roads_major, st_buffer(aoi_big, 50))\nsub_sections &lt;- c(st_geometry(roads_aoi), st_geometry(st_boundary(aoi_big)))\nlines &lt;- st_union(sub_sections)\nlines &lt;- st_node(lines)\npoly_strata &lt;- st_polygonize(lines)\npolygons &lt;- st_collection_extract(poly_strata, \"POLYGON\")\npolygons &lt;- st_cast(polygons, \"POLYGON\")\npolygons_sf &lt;- st_as_sf(polygons)\npolygons_sf &lt;- polygons_sf[!st_is_empty(polygons_sf), ]\npolygons_sf &lt;- st_make_valid(polygons_sf)\npolygons_sf$area &lt;- st_area(polygons_sf)\n\nThe above code creates lots of smaller polygons from the large sections. As the road network was used to split these areas, we now have some undesirable polygons, e.g. thin strips of land between a road edge and the neighbourhod boundary. So, next, we merge these into neighbouring polygons that share the longest boundary.\nThe procedure is repeated until no polygons below a set threshold remain or no further suitable merge can be made. In this example, we set the threshold to be 50,000 m2.\n\n# set area threshold\nthresh &lt;- 50000\n\n# merge small polys into neighbours\nrepeat {\n  small_idx &lt;- which(as.numeric(polygons_sf$area) &lt; thresh)\n  if (length(small_idx) == 0) {\n    break\n  }\n  merged_any &lt;- FALSE\n  for (i in small_idx) {\n    nbr_idx &lt;- st_intersects(polygons_sf[i, ], polygons_sf)[[1]]\n    nbr_idx &lt;- setdiff(nbr_idx, i)\n\n    if (length(nbr_idx) == 0) {\n      next\n    }\n\n    shared_len &lt;- sapply(nbr_idx, function(j) {\n      shared &lt;- st_intersection(\n        st_boundary(st_make_valid(st_geometry(polygons_sf[i, ]))),\n        st_boundary(st_make_valid(st_geometry(polygons_sf[j, ])))\n      )\n      sum(as.numeric(st_length(shared)))\n    })\n\n    if (max(shared_len) == 0) {\n      next\n    }\n\n    target &lt;- nbr_idx[which.max(shared_len)]\n\n    st_geometry(polygons_sf[target, ]) &lt;- st_union(\n      st_make_valid(st_geometry(polygons_sf[target, ])),\n      st_make_valid(st_geometry(polygons_sf[i, ]))\n    )\n\n    polygons_sf &lt;- polygons_sf[-i, ]\n\n    merged_any &lt;- TRUE\n    break\n  }\n\n  if (!merged_any) break\n}\n\npolygons_sf &lt;- polygons_sf[!st_is_empty(polygons_sf), ]\n\nThe aim of this step is to reduce the number of annoying small polygons that are likely to contain very low populations by merging them with neighbouring units. For simplicity, polygons are selected for merging based on an area threshold.\nThis step could be developed to play a more significant role in preparing the data whereby the above code could be adapted to allow merges based on dwelling (or population) counts. This could be an important addition if there are many sections with a low population because the sections we are preparing will be passed to clusterComposer for division into clusters/enumeration zones, and sections that are already small will remain unchanged. Merging them at this stage can therefore help avoid retaining unnecessarily small, low-population units in the final sampling frame.\nTo complete the preparation of suitable sections within our area of interest, recalculate dwelling counts for newly formed sections and add these to the object containing the sections we did not split up.\n\n# count dwelling locations for new polygons\npolygons_sf$dwelling_count &lt;- lengths(sf::st_intersects(polygons_sf, dwellings))\n\n# rename geometry col to match that of aoi\nnames(polygons_sf)[\n  names(polygons_sf) == attr(polygons_sf, \"sf_column\")\n] &lt;- \"geom\"\nattr(polygons_sf, \"sf_column\") &lt;- \"geom\"\n\n# add to previous sections\naoi &lt;- rbind(\n  aoi_initial[aoi_initial$dwelling_count &lt;= 2000,\"dwelling_count\"],\n  polygons_sf[, \"dwelling_count\"]\n)\naoi$area &lt;- st_area(aoi)\naoi$section_id &lt;- 1:nrow(aoi)\n\nPlot the updated sections and their count of dwellings to compare with our plot above (noting the different colour scales).\n\n# plot using an appropriate column name\nplot(aoi[,\"dwelling_count\"],\n     pal = function(n) hcl.colors(n, palette=\"Terrain\",rev=\"TRUE\"),\n     main=\"Counts of occupied dwellings per section\")\n# we can look at the full list the counts of dwellings per section \nsort(aoi$dwelling_count)",
     "crumbs": [
-      "Input Data for Gaza"
+      "Data Prep for Gaza"
     ]
   },
   {
-    "objectID": "books/sampling-frames/data_processing_gaza.html#identify-and-divide-large-sections",
-    "href": "books/sampling-frames/data_processing_gaza.html#identify-and-divide-large-sections",
-    "title": "Input Data for Gaza",
-    "section": "9. Identify and divide large sections",
-    "text": "9. Identify and divide large sections\nSelect sections containing more than 800 building or tent locations. Roads within and immediately around these sections are used as dividing lines.\nThe road geometries and area boundaries are combined, noded, and polygonised to create smaller subsections.\n\n# split areas with more than 800 buildings/tents using roads, prior to running cluster composer\naoi_big &lt;- aoi[aoi$tot_points &gt; 800, ]\nroads_aoi &lt;- st_intersection(roads, st_buffer(aoi_big, 50))\nsub_sections &lt;- c(st_geometry(roads_aoi), st_geometry(st_boundary(aoi_big)))\nlines &lt;- st_union(sub_sections)\nlines &lt;- st_node(lines)\npoly_strata &lt;- st_polygonize(lines)\npolygons &lt;- st_collection_extract(poly_strata, \"POLYGON\")\npolygons &lt;- st_cast(polygons, \"POLYGON\")\npolygons_sf &lt;- st_as_sf(polygons)\npolygons_sf &lt;- polygons_sf[!st_is_empty(polygons_sf), ]\npolygons_sf &lt;- st_make_valid(polygons_sf)\npolygons_sf$area &lt;- st_area(polygons_sf)\n\nThe above code creates lots of smaller polygons from the large sections. As the road network was used to split these areas, we now have some undesirable polygons, e.g. thin strips of land between a road edge and the neighbourhod boundary. So, next, we merge these merged into neighbouring polygons that share the longest boundary.\nThe procedure is repeated until no polygons below the threshold remain or no further suitable merge can be made.\n\n# merge small polys into neighbours\nthresh &lt;- 50000\nrepeat {\n  small_idx &lt;- which(as.numeric(polygons_sf$area) &lt; thresh)\n  if (length(small_idx) == 0) {\n    break\n  }\n  merged_any &lt;- FALSE\n  for (i in small_idx) {\n    nbr_idx &lt;- st_intersects(polygons_sf[i, ], polygons_sf)[[1]]\n    nbr_idx &lt;- setdiff(nbr_idx, i)\n\n    if (length(nbr_idx) == 0) {\n      next\n    }\n\n    shared_len &lt;- sapply(nbr_idx, function(j) {\n      shared &lt;- st_intersection(\n        st_boundary(st_make_valid(st_geometry(polygons_sf[i, ]))),\n        st_boundary(st_make_valid(st_geometry(polygons_sf[j, ])))\n      )\n      sum(as.numeric(st_length(shared)))\n    })\n\n    if (max(shared_len) == 0) {\n      next\n    }\n\n    target &lt;- nbr_idx[which.max(shared_len)]\n\n    st_geometry(polygons_sf[target, ]) &lt;- st_union(\n      st_make_valid(st_geometry(polygons_sf[target, ])),\n      st_make_valid(st_geometry(polygons_sf[i, ]))\n    )\n\n    polygons_sf &lt;- polygons_sf[-i, ]\n\n    merged_any &lt;- TRUE\n    break\n  }\n\n  if (!merged_any) break\n}\n\npolygons_sf &lt;- polygons_sf[!st_is_empty(polygons_sf), ]\n\nThe above code merges based on polygon area but this could be adapted to explicitly merge based on estimated population sizes of polygons.",
+    "objectID": "books/sampling-frames/data_processing_gaza.html#save-the-area-of-interest-sections-optional",
+    "href": "books/sampling-frames/data_processing_gaza.html#save-the-area-of-interest-sections-optional",
+    "title": "Preparing data for generating spatial frames in Gaza",
+    "section": "9. Save the area of interest sections (optional)",
+    "text": "9. Save the area of interest sections (optional)\nSave the area of interest sections as a GeoPackage. The st_write() call is currently commented out. Remove the initial # when ready to write the file.\n\n# save the Areas of Interest\n#st_write(aoi,paste0(data_dir,cc_input_path,\"aoi_DeiralBalah.gpkg\"),delete_dsn=TRUE)",
     "crumbs": [
-      "Input Data for Gaza"
-    ]
-  },
-  {
-    "objectID": "books/sampling-frames/data_processing_gaza.html#recalculate-section-counts",
-    "href": "books/sampling-frames/data_processing_gaza.html#recalculate-section-counts",
-    "title": "Input Data for Gaza",
-    "section": "10. Recalculate section counts",
-    "text": "10. Recalculate section counts\nCount the building and tent locations contained in each polygon.\nThe total number of points and the indicative population are recalculated for the new sections.\n\n# count blds & tents for new polygons\npolygons_sf$section_id &lt;- 1:nrow(polygons_sf)\npolygons_sf$bf_count &lt;- 0L\npolygons_sf$tent_count &lt;- 0L\nfor (section in 1:nrow(polygons_sf)) {\n  polygons_sf$bf_count[section] &lt;- lengths(st_intersects(\n    polygons_sf[section, ],\n    bld_points\n  ))\n  polygons_sf$tent_count[section] &lt;- lengths(st_intersects(\n    polygons_sf[section, ],\n    tent_points\n  ))\n}\n# clusterComposer runs best on less than 1000 buildings\npolygons_sf$tot_points &lt;- (polygons_sf$bf_count + polygons_sf$tent_count)\n# assuming 5 people per point just for testing purposes\npolygons_sf$tot_pop &lt;- polygons_sf$tot_points * 5\n# rename geometry col\nnames(polygons_sf)[\n  names(polygons_sf) == attr(polygons_sf, \"sf_column\")\n] &lt;- \"geom\"\nattr(polygons_sf, \"sf_column\") &lt;- \"geom\"",
-    "crumbs": [
-      "Input Data for Gaza"
-    ]
-  },
-  {
-    "objectID": "books/sampling-frames/data_processing_gaza.html#reassemble-the-area-of-interest",
-    "href": "books/sampling-frames/data_processing_gaza.html#reassemble-the-area-of-interest",
-    "title": "Input Data for Gaza",
-    "section": "11. Reassemble the area of interest",
-    "text": "11. Reassemble the area of interest\nRetain the original sections containing no more than 800 points and combine them with the new subsections created from the larger areas.\nThe section areas and identifiers are then recalculated.\n\n# add to previous sections\naoi &lt;- rbind(\n  aoi[\n    aoi$tot_points &lt;= 800,\n    c(\"bf_count\", \"tent_count\", \"tot_points\", \"tot_pop\")\n  ],\n  polygons_sf[, c(\"bf_count\", \"tent_count\", \"tot_points\", \"tot_pop\")]\n)\naoi$area &lt;- st_area(aoi)\naoi$section_id &lt;- 1:nrow(aoi)",
-    "crumbs": [
-      "Input Data for Gaza"
-    ]
-  },
-  {
-    "objectID": "books/sampling-frames/data_processing_gaza.html#check-sections-with-low-populations",
-    "href": "books/sampling-frames/data_processing_gaza.html#check-sections-with-low-populations",
-    "title": "Input Data for Gaza",
-    "section": "12. Check sections with low populations",
-    "text": "12. Check sections with low populations\nIdentify sections whose indicative population is below the minimum cluster population of 150. clusterComposer will simply save these as individual\n\n# note that several of these sections are below the minimum population per EZ of 150\n# the code above to split up areas could be based on population counts rather than size\nnrow(aoi[aoi$tot_pop &lt; 150, ]) # 19",
-    "crumbs": [
-      "Input Data for Gaza"
-    ]
-  },
-  {
-    "objectID": "books/sampling-frames/data_processing_gaza.html#save-the-area-of-interest-sections",
-    "href": "books/sampling-frames/data_processing_gaza.html#save-the-area-of-interest-sections",
-    "title": "Input Data for Gaza",
-    "section": "13. Save the area-of-interest sections",
-    "text": "13. Save the area-of-interest sections\nSave the completed Deir al Balah area-of-interest sections as a GeoPackage for use with clusterComposer.\nThe st_write() call is currently commented out. Remove the initial # when ready to write the file.\n\n# save the Areas of Interest\n#st_write(aoi,paste0(data_dir,cc_input_path,\"aoi_DeiralBalah.gpkg\"),delete_dsn=TRUE)",
-    "crumbs": [
-      "Input Data for Gaza"
+      "Data Prep for Gaza"
     ]
   },
   {
@@ -583,33 +593,83 @@
     ]
   },
   {
-    "objectID": "books/sampling-frames/data_processing_gaza.html#evaluating-results",
-    "href": "books/sampling-frames/data_processing_gaza.html#evaluating-results",
-    "title": "Input Data for Gaza",
-    "section": "15. Evaluating results",
-    "text": "15. Evaluating results",
-    "crumbs": [
-      "Input Data for Gaza"
-    ]
-  },
-  {
-    "objectID": "books/sampling-frames/data_processing_gaza.html#references",
-    "href": "books/sampling-frames/data_processing_gaza.html#references",
-    "title": "Input Data for Gaza",
-    "section": "References",
-    "text": "References\nState of Palestine Ministry of Planning and Administrative Development (PA MOP), Joint Research Centre (JRC), and United Nations Office for the Coordination of Humanitarian Affairs (OCHA). 2021. State of Palestine – Roads. Humanitarian Data Exchange. Updated 18 November 2021. Accessed November 2026. Dataset.",
-    "crumbs": [
-      "Input Data for Gaza"
-    ]
-  },
-  {
-    "objectID": "books/sampling-frames/cluster_composer.html",
-    "href": "books/sampling-frames/cluster_composer.html",
-    "title": "clusterComposer",
+    "objectID": "books/sampling-frames/cluster_composer_introduction.html",
+    "href": "books/sampling-frames/cluster_composer_introduction.html",
+    "title": "The clusterComposer approach for generating automated spatial sampling frames",
     "section": "",
-    "text": "Add something similar to README.md.",
+    "text": "The clusterComposer tool (Dooley et al. 2026) creates spatial clusters from building footprints and estimated population counts per building. It is designed to produce clusters that meet specified population thresholds while remaining spatially coherent and practical for field enumeration.\nThe process is summarised below using an example set of building footprints obtained from the Overture Maps Foundation buildings dataset (Overture Maps Foundation, accessed November 2026).\nFigure 1: Example building footprints used as input to the cluster construction process. Data attribution: Overture Maps Foundation, overturemaps.org. © OpenStreetMap contributors.",
     "crumbs": [
-      "clusterComposer"
+      "clusterComposer Approach"
+    ]
+  },
+  {
+    "objectID": "books/sampling-frames/cluster_composer_introduction.html#step-1-group-nearby-buildings",
+    "href": "books/sampling-frames/cluster_composer_introduction.html#step-1-group-nearby-buildings",
+    "title": "The clusterComposer approach for generating automated spatial sampling frames",
+    "section": "Step 1: Group nearby buildings",
+    "text": "Step 1: Group nearby buildings\nBuilding footprints are buffered a small amount, and overlapping buffers are merged to create collections of buildings that are in close proximity.\nThe buffer distance is selected adaptively. It is set so that the estimated population of a building collection does not exceed the specified maximum population per cluster, or enumeration zone. Consequently, different building collections may be created using different buffer distances, depending on the local density and distribution of buildings and population.\nThe goal of this first step is to group together buildings in very close proximity without exceeding the set cluster population threshold.\n\n\n\n\n\n\n\n\nFigure 2: Step 1: Buildings are grouped into collections based on proximity and population constraints.",
+    "crumbs": [
+      "clusterComposer Approach"
+    ]
+  },
+  {
+    "objectID": "books/sampling-frames/cluster_composer_introduction.html#step-2-define-coherent-cluster-areas",
+    "href": "books/sampling-frames/cluster_composer_introduction.html#step-2-define-coherent-cluster-areas",
+    "title": "The clusterComposer approach for generating automated spatial sampling frames",
+    "section": "Step 2: Define coherent cluster areas",
+    "text": "Step 2: Define coherent cluster areas\nMinimum-area rectangles are created around the building collections. Rectangles with substantial overlap are then merged.\nThis step helps to define sensible cluster areas and reduces the likelihood that separate building collections become spatially intertwined. The resulting areas provide a clearer spatial structure for the subsequent clustering process.\n\n\n\n\n\n\n\n\nFigure 3: Step 2: Minimum-area rectangles are created around building collections and merged where they overlap substantially.",
+    "crumbs": [
+      "clusterComposer Approach"
+    ]
+  },
+  {
+    "objectID": "books/sampling-frames/cluster_composer_introduction.html#step-3-combine-building-collections-into-clusters",
+    "href": "books/sampling-frames/cluster_composer_introduction.html#step-3-combine-building-collections-into-clusters",
+    "title": "The clusterComposer approach for generating automated spatial sampling frames",
+    "section": "Step 3: Combine building collections into clusters",
+    "text": "Step 3: Combine building collections into clusters\nHierarchical clustering is applied to spatially combine blocks of building collections. This step produces a hierarchical tree of potential clustering options. The tree is examined and the combinations of building collections that meet the desired population range are selected as clusters.\n\n\n\n\n\n\n\n\nFigure 4: Step 3: Hierarchical clustering combines building collections to achieve the target population per cluster.",
+    "crumbs": [
+      "clusterComposer Approach"
+    ]
+  },
+  {
+    "objectID": "books/sampling-frames/cluster_composer_introduction.html#step-4-allocate-gaps-between-clusters",
+    "href": "books/sampling-frames/cluster_composer_introduction.html#step-4-allocate-gaps-between-clusters",
+    "title": "The clusterComposer approach for generating automated spatial sampling frames",
+    "section": "Step 4: Allocate gaps between clusters",
+    "text": "Step 4: Allocate gaps between clusters\nAny small unallocated spaces between clusters are assigned to a neighbouring cluster. Each space is allocated to the neighbouring cluster with which it shares the longest boundary.\nThis produces a complete set of adjoining cluster polygons without small gaps between them.\n\n\n\n\n\n\n\n\nFigure 5: Step 4: Small spaces between clusters are assigned according to the longest shared boundary.\n\n\n\n\n\nThe next step considers the population sizes of clusters, so let’s see what these look like at this stage of the process.\n\n\n\n\n\n\n\n\nFigure 6: Post Step 4 population per cluster.",
+    "crumbs": [
+      "clusterComposer Approach"
+    ]
+  },
+  {
+    "objectID": "books/sampling-frames/cluster_composer_introduction.html#step-5-merge-clusters-below-the-minimum-population-threshold",
+    "href": "books/sampling-frames/cluster_composer_introduction.html#step-5-merge-clusters-below-the-minimum-population-threshold",
+    "title": "The clusterComposer approach for generating automated spatial sampling frames",
+    "section": "Step 5: Merge clusters below the minimum population threshold",
+    "text": "Step 5: Merge clusters below the minimum population threshold\nClusters whose estimated populations fall below the specified minimum are combined with suitable neighbouring clusters. A merge is permitted only when the population of the resulting cluster does not exceed the maximum population threshold.\nWhere several valid neighbouring clusters are available, the function selects the combination that produces the most spatially compact result. This balances the population requirements with the need to create practical cluster shapes.\n\n\n\n\n\n\n\n\nFigure 7: Step 5: Clusters below the minimum population are merged with suitable neighbours.",
+    "crumbs": [
+      "clusterComposer Approach"
+    ]
+  },
+  {
+    "objectID": "books/sampling-frames/cluster_composer_introduction.html#step-6-refine-cluster-boundaries",
+    "href": "books/sampling-frames/cluster_composer_introduction.html#step-6-refine-cluster-boundaries",
+    "title": "The clusterComposer approach for generating automated spatial sampling frames",
+    "section": "Step 6: Refine cluster boundaries",
+    "text": "Step 6: Refine cluster boundaries\nFinally, cluster boundaries are cleaned and refined. The boundaries are adjusted so that they pass around buildings rather than through them, and unnecessary irregularities are removed.\nThis step produces boundaries that are smoother, more interpretable and more suitable for use in mapping and field enumeration.\n\n\n\n\n\n\n\n\nFigure 8: Step 6: Cluster boundaries are refined to follow sensible routes around buildings. Data attribution: Overture Maps Foundation, overturemaps.org. © OpenStreetMap contributors.",
+    "crumbs": [
+      "clusterComposer Approach"
+    ]
+  },
+  {
+    "objectID": "books/sampling-frames/cluster_composer_introduction.html#references",
+    "href": "books/sampling-frames/cluster_composer_introduction.html#references",
+    "title": "The clusterComposer approach for generating automated spatial sampling frames",
+    "section": "References",
+    "text": "References\nDooley, C. A., Clary, C. B., Rhoda, D. A., & Thomson, D. R. (2026). clusterComposer: Generate Bespoke Spatial Sampling Frames from Buildings. R package version 0.1.1. DOI: https://doi.org/10.5281/zenodo.24353237. Repository: https://github.com/cadooley/clusterComposer.\nOverture Maps Foundation. Overture Maps data. https://overturemaps.org/. Accessed November 2026.",
+    "crumbs": [
+      "clusterComposer Approach"
     ]
   },
   {
@@ -882,252 +942,6 @@
     "text": "Automated tent mapping from satellite imagery allows us to quantify temporary dwellings to provide a current footprint of forcibly displaced populations as they move.\nWhen people are forced from their homes by conflict, violence, or disaster, they often move quickly and settle where they can. This has been witnessed recently at a devastating scale as millions of Gazans have been forced into informal tent settlements as their homes have been systematically destroyed. Theese settlements can appear, expand, move, or disappear faster than conventional population data can be collected and updated. Yet knowing where people are living, and how those locations are changing, is essential for planning humanitarian assistance.\nAutomated tent mapping from satellite imagery gives us a powerful tool for monitoring and quantifying impermanent and mobile tent settlements. By mapping the locations of tents from regularly updated satellite imagery, we can identify areas where displaced communities are likely to be living right now, integrate digital traces as a signal of current occupancy, support the design of more representative surveys, and provide an input to population nowcasting to help guide humanitarian assistance to where it is needed.\nOur partners have been crucial for leading advancements in automated tent mapping from satellite imagery to support our humanitarian population nowcasting initiatives. This includes:\n\nAlgorithmic Governance Foundation\n\nForensic Architecture\n\nInterdisciplinary Institute for Societal Computing\n\nCenter for Advanced Spatial Analysis\nConflict Ecology\nPlanet Labs\n\nIn this book, we introduce our approach to automated tent mapping from satellite imagery. We will walk through the methods, the data they require, and the assumptions that need to be considered when using tent maps for humanitarian decision-making. Our aim is to make the workflow accessible, reproducible, and useful for others working to understand rapidly changing displacement situations.",
     "crumbs": [
       "Introduction"
-    ]
-  },
-  {
-    "objectID": "books/sampling-frames/clusterComposer_simple_example.html#load-packages",
-    "href": "books/sampling-frames/clusterComposer_simple_example.html#load-packages",
-    "title": "Creating Sampling Frames using clusterComposer",
-    "section": "Load packages",
-    "text": "Load packages\n\nlibrary(clusterComposer)\nlibrary(sf) # Load sf for reading and plotting spatial data"
-  },
-  {
-    "objectID": "books/sampling-frames/clusterComposer_simple_example.html#locate-the-example-data-files",
-    "href": "books/sampling-frames/clusterComposer_simple_example.html#locate-the-example-data-files",
-    "title": "Creating Sampling Frames using clusterComposer",
-    "section": "Locate the example data files",
-    "text": "Locate the example data files\n\nextdata_path &lt;- system.file(\"extdata\", package = \"clusterComposer\")"
-  },
-  {
-    "objectID": "books/sampling-frames/clusterComposer_simple_example.html#locate-the-directory-for-output-files",
-    "href": "books/sampling-frames/clusterComposer_simple_example.html#locate-the-directory-for-output-files",
-    "title": "Creating Sampling Frames using clusterComposer",
-    "section": "Locate the directory for output files",
-    "text": "Locate the directory for output files\n\n# Set the directory in which you would like output files to be saved.\noutput_dir &lt;- \"\"\n\n\n# Create the output folder within this directory if it does not already exist.\noutput_path &lt;- file.path(output_dir, \"output\")\ndir.create(output_path, recursive = TRUE, showWarnings = FALSE)"
-  },
-  {
-    "objectID": "books/sampling-frames/clusterComposer_simple_example.html#section-a-regular-road-network-layout-with-buildings-arranged-in-clearly-defined-blocks",
-    "href": "books/sampling-frames/clusterComposer_simple_example.html#section-a-regular-road-network-layout-with-buildings-arranged-in-clearly-defined-blocks",
-    "title": "Creating Sampling Frames using clusterComposer",
-    "section": "Section A: regular road network layout with buildings arranged in clearly defined blocks",
-    "text": "Section A: regular road network layout with buildings arranged in clearly defined blocks\nRead in the section boundary and buildings data, then plot them.\n\nAOI_A &lt;- st_read(file.path(extdata_path, \"sectionA.gpkg\"))\nbf_A &lt;- st_read(file.path(extdata_path, \"bfsA.gpkg\"))\n\nplot(st_geometry(AOI_A), border = \"red\", lwd = 2)\nplot(st_geometry(bf_A), add = TRUE, col = \"grey70\", border = \"grey40\")\n\n\n\n\n\n\n\n\n\n\nSection A has a regular grid-like arrangement of blocks of buildings.\nNext, run clusterComposer for Section A.\n\nclusterComposer(\n  aoi = AOI_A,\n  bf_file_path = file.path(extdata_path, \"bfsA.gpkg\"),\n  run_id = \"guatemala_sectionA\",\n  output_file_path = output_path,\n  n_cores = 1\n)\n\nIn these examples, we run clusterComposer separately on each section (spatial area) and examine the results. When multiple sections are processed in a single run, clusterComposer can use parallel processing, with different sections processed simultaneously by different computing cores. Therefore, we generally recommend using the total number of available cores minus one, although fewer cores can be used. Here, only one section is processed at a time, so we use one core (n_cores = 1).\nNow we can read in and plot the sampling frame boundaries produced for Section A. Note that clusterComposer saves files using the run_id followed by _clusters.gpkg. In this example, the file saved is guatemala_sectionA_clusters.gpkg.\n\n# Plot the building footprints.\nplot(\n  st_geometry(bf_A),\n  col = \"grey70\",\n  border = \"grey40\",\n  main = \"Section A sampling frame boundaries\"\n)\n\n# Read in the sampling frame units and add them to the plot.\nsectionA_boundaries &lt;- st_read(\n  file.path(output_path, \"guatemala_sectionA_clusters.gpkg\")\n)\nplot(\n  st_geometry(sectionA_boundaries),\n  add = TRUE,\n  col = NA,\n  border = \"blue\",\n  lwd = 2\n)\n\n\n\n\n\n\n\n\n\n\nNow, plot the population sizes of the clusters.\n\n# clusterComposer calculates the population size for the final cluster\n# boundaries and saves these values in a column called \"pop\".\nplot(\n  sectionA_boundaries[, \"pop\"],\n  main = \"Section A population size per cluster\"\n)\n\n\n\n\n\n\n\n\n\n\nFor comparisons across output sampling frames, it is easier to use standardised population bands and colour coding. Let’s re-plot the population per cluster for Section A.\n\nsectionA_boundaries$pop_band &lt;- cut(\n  sectionA_boundaries[[\"pop\"]],\n  breaks = c(-Inf, 50, 100, 150, 200, 250, 300, 350, Inf),\n  labels = c(\n    \"≤50\", \"51–100\", \"101–150\", \"151–200\",\n    \"201–250\", \"251–300\", \"301–350\", \"&gt;350\"\n  ),\n  include.lowest = TRUE\n)\n\nplot(\n  sectionA_boundaries[\"pop_band\"],\n  pal = c(\n    \"#ffffcc\", \"#d9f0a3\", \"#addd8e\", \"#78c679\",\n    \"#41ab5d\", \"#238443\", \"#006837\", \"#004529\"\n  ),\n  main = \"Section A population size per cluster\"\n)\n\n\n\n\n\n\n\n\n\n\nclusterComposer has a default target population per cluster of 250 people. In our Section A example, clusterComposer has successfully generated clusters with populations that are mostly close to this target. clusterComposer also has default settings for the maximum and minimum population size per cluster, which govern the range in population sizes across clusters. We will show some results for different population parameters later. First, let’s look at two other example urban layouts."
-  },
-  {
-    "objectID": "books/sampling-frames/clusterComposer_simple_example.html#section-b-buildings-arranged-in-a-regular-pattern-within-a-more-irregular-road-network",
-    "href": "books/sampling-frames/clusterComposer_simple_example.html#section-b-buildings-arranged-in-a-regular-pattern-within-a-more-irregular-road-network",
-    "title": "Creating Sampling Frames using clusterComposer",
-    "section": "Section B: buildings arranged in a regular pattern within a more irregular road network",
-    "text": "Section B: buildings arranged in a regular pattern within a more irregular road network\nRead in the data, plot the section, then run clusterComposer for Section B.\n\n# Read in the data.\nAOI_B &lt;- st_read(file.path(extdata_path, \"sectionB.gpkg\"))\nbf_B &lt;- st_read(file.path(extdata_path, \"bfsB.gpkg\"))\n\n# Plot the inputs.\nplot(st_geometry(AOI_B), border = \"red\", lwd = 2)\nplot(st_geometry(bf_B), add = TRUE, col = \"grey70\", border = \"grey40\")\n\nclusterComposer(\n  aoi = AOI_B,\n  bf_file_path = file.path(extdata_path, \"bfsB.gpkg\"),\n  run_id = \"guatemala_sectionB\",\n  output_file_path = output_path,\n  n_cores = 1\n)\n\n\n\n\n\n\n\n\n\n\nPlot the results.\n\n# Plot the building footprints.\nplot(\n  st_geometry(bf_B),\n  col = \"grey70\",\n  border = \"grey40\",\n  main = \"Section B sampling frame boundaries\"\n)\n\n# Read in the sampling frame units and add them to the plot.\nsectionB_boundaries &lt;- st_read(\n  file.path(output_path, \"guatemala_sectionB_clusters.gpkg\")\n)\nplot(\n  st_geometry(sectionB_boundaries),\n  add = TRUE,\n  col = NA,\n  border = \"blue\",\n  lwd = 2\n)\n\n\n\n\n\n\n\n\n\n\n\n# Plot population per cluster.\nsectionB_boundaries$pop_band &lt;- cut(\n  sectionB_boundaries[[\"pop\"]],\n  breaks = c(-Inf, 50, 100, 150, 200, 250, 300, 350, Inf),\n  labels = c(\n    \"≤50\", \"51–100\", \"101–150\", \"151–200\",\n    \"201–250\", \"251–300\", \"301–350\", \"&gt;350\"\n  ),\n  include.lowest = TRUE\n)\n\nplot(\n  sectionB_boundaries[\"pop_band\"],\n  pal = c(\n    \"#ffffcc\", \"#d9f0a3\", \"#addd8e\", \"#78c679\",\n    \"#41ab5d\", \"#238443\", \"#006837\", \"#004529\"\n  ),\n  main = \"Section B population size per cluster\"\n)"
-  },
-  {
-    "objectID": "books/sampling-frames/clusterComposer_simple_example.html#section-c-an-irregular-layout-with-variation-in-building-size-and-arrangement",
-    "href": "books/sampling-frames/clusterComposer_simple_example.html#section-c-an-irregular-layout-with-variation-in-building-size-and-arrangement",
-    "title": "Creating Sampling Frames using clusterComposer",
-    "section": "Section C: an irregular layout with variation in building size and arrangement",
-    "text": "Section C: an irregular layout with variation in building size and arrangement\nRead in the data, plot the section, then run clusterComposer for Section C.\n\n# Read in the data.\nAOI_C &lt;- st_read(file.path(extdata_path, \"sectionC.gpkg\"))\nbf_C &lt;- st_read(file.path(extdata_path, \"bfsC.gpkg\"))\n\n# Plot the inputs.\nplot(st_geometry(AOI_C), border = \"red\", lwd = 2)\nplot(st_geometry(bf_C), add = TRUE, col = \"grey70\", border = \"grey40\")\n\nclusterComposer(\n  aoi = AOI_C,\n  bf_file_path = file.path(extdata_path, \"bfsC.gpkg\"),\n  run_id = \"guatemala_sectionC\",\n  output_file_path = output_path,\n  n_cores = 1\n)\n\n\n\n\n\n\n\n\n\n\nPlot the results.\n\n# Plot the building footprints.\nplot(\n  st_geometry(bf_C),\n  col = \"grey70\",\n  border = \"grey40\",\n  main = \"Section C sampling frame boundaries\"\n)\n\n# Read in the sampling frame units and add them to the plot.\nsectionC_boundaries &lt;- st_read(\n  file.path(output_path, \"guatemala_sectionC_clusters.gpkg\")\n)\nplot(\n  st_geometry(sectionC_boundaries),\n  add = TRUE,\n  col = NA,\n  border = \"blue\",\n  lwd = 2\n)\n\n\n\n\n\n\n\n\n\n\n\n# Plot population per cluster.\nsectionC_boundaries$pop_band &lt;- cut(\n  sectionC_boundaries[[\"pop\"]],\n  breaks = c(-Inf, 50, 100, 150, 200, 250, 300, 350, Inf),\n  labels = c(\n    \"≤50\", \"51–100\", \"101–150\", \"151–200\",\n    \"201–250\", \"251–300\", \"301–350\", \"&gt;350\"\n  ),\n  include.lowest = TRUE\n)\n\nplot(\n  sectionC_boundaries[\"pop_band\"],\n  pal = c(\n    \"#ffffcc\", \"#d9f0a3\", \"#addd8e\", \"#78c679\",\n    \"#41ab5d\", \"#238443\", \"#006837\", \"#004529\"\n  ),\n  main = \"Section C population size per cluster\"\n)"
-  },
-  {
-    "objectID": "AGENTS.html",
-    "href": "AGENTS.html",
-    "title": "Repository workflow",
-    "section": "",
-    "text": "This file is the working agreement for people and agents contributing to the Real Good Docs Quarto website. Keep it current when the team adopts or changes a material process or documentation rule. Agents should make focused, reviewable changes that preserve the site’s existing structure and voice.\n\n\n\nStart substantive work with a GitHub issue that states the problem, desired outcome, scope, and important constraints or non-goals. Create one when no existing issue adequately does so.\nCreate an issue-scoped branch from main named issue-&lt;number&gt;-&lt;short-description&gt;. Associate it with the issue through the pull request, and add an issue comment identifying the branch when that helps collaborators.\nKeep the issue current with concise progress comments, design decisions, blockers, and invitations for relevant contributions. Record material decisions in the issue or a versioned document rather than only in chat or review comments.\nKeep the issue, branch, commits, and pull request focused on one coherent outcome. Do not mix content changes with unrelated cleanup or formatting.\nCommit at logical milestones. Use a concise imperative subject, reference the issue, and explain non-obvious rationale in the body.\nBefore every commit, request the user’s review and explicit confirmation unless the user explicitly asked for the commit. Do not commit untested or unreviewed work.\nBefore requesting review, run relevant validation and report what ran, its result, and anything that remains outstanding.\nWhen ready, open a pull request into main. Link the issue so it closes on merge, summarize the user-visible change and validation, and request review.\nMerge only after approval. Then delete the issue branch and confirm the issue is closed. Do not push, merge, force-push, rewrite shared history, close issues, or delete branches without explicit user authorization.\n\nWrite issues, comments, commits, and pull requests in clear, concise language. State the decision, rationale, scope, and validation; link related work where useful. Never disclose credentials, tokens, personal data, sensitive humanitarian data, or other secrets in project collaboration records.\n\n\n\n\nRead this file, README.md, _quarto.yml, and the files nearest to the requested change.\nCheck git status --short --branch before edits, commits, branch switches, and other Git operations that could affect existing work.\nPreserve unrelated user changes. Never add, alter, delete, or commit them without explicit authorization, and never discard them to simplify a task.\nIf a secret or sensitive record is found, leave it unexposed, recommend rotation or appropriate handling when necessary, and use environment variables or the project-approved secret mechanism.\n\n\n\n\n\nindex.qmd: site landing page\nbooks/: all book-length research methods, tutorials, and project documentation\nassets/: shared images and browser assets\n_quarto.yml: global navigation, sidebars, formatting, and execution settings\nreferences.bib: shared bibliography\ndocs/: rendered site published by GitHub Pages\n.github/workflows/publish.yml: publishes the committed docs/ directory from main\n\nA book-like collection has its own directory under books/, an introductory overview.qmd, a toc.qmd, and one file per chapter. Add its overview to the landing-page listing and add a path-scoped sidebar to _quarto.yml.\n\n\n\n\nWrite for an informed reader who may be new to the specific method.\nLead with the practical problem, then introduce terminology and technical detail.\nDefine acronyms on first use and use names consistently.\nPrefer short sections, descriptive headings, and meaningful link text.\nDo not invent facts, citations, performance claims, implementation details, or data provenance. Mark unresolved content with an explicit TODO and state what evidence is needed.\nCite primary sources where possible. Add reusable references to references.bib; use direct links sparingly for project pages or resources that do not belong in the bibliography.\nWhen documenting software, treat the active implementation and its resolved configuration as authoritative. Use historical reports for context or explanatory figures, but do not present their settings as the current method.\nDo not refer readers to internal reports or unpublished working plans. Public chapters must stand alone: explain the necessary context, evidence, and caveats in the chapter itself.\nCredit externally sourced images visibly, with the creator or organisation and a source link where available. Project-owned figures and repository material do not need external-style attribution unless the user asks for it.\nPut book-specific images and downloads in that book’s resources/ directory. Use assets/ only for resources shared across the site.\nInclude alt text or an informative caption for meaningful images.\nDo not add source imagery, annotations, derived data, or model artefacts to the repository unless their redistribution status and any relevant sensitivity constraints are clear.\n\n\n\n\n\nUse .qmd for authored pages and valid YAML front matter.\nUse $...$ for inline LaTeX and $$...$$ for displayed equations.\nUse root-relative source paths in _quarto.yml, following the existing navigation style.\nKeep global defaults in _quarto.yml; add page-level options only when a page genuinely differs.\nFor a listing preview, use a page’s YAML description. If it should not appear in the rendered title block, hide only that page’s title-block description with scoped CSS; retain the metadata for listings and search.\nKeep computational output reproducible. When code changes, render locally so Quarto’s freeze data and generated output stay in sync.\nDo not hand-edit generated files in docs/, _site/, or .quarto/. Generate them with Quarto.\n\n\n\n\nRun the narrowest useful checks while editing, then validate the site before handoff:\nquarto render\ngit status --short\nReview warnings, changed files, navigation, internal links, citations, and representative pages in the rendered site. If Quarto or another required dependency is unavailable, report that clearly; do not claim the render passed.\nIf the user already has a Quarto preview running, do not start a competing render. Let that preview regenerate the affected files, inspect its output, and report that validation route instead.\nBecause deployment publishes the committed docs/ directory, include appropriate rendered docs/ changes when a source-page change is ready for review. Do not commit transient _site/ or .quarto/ files.\n\n\n\n\nUse imperative, specific commit subjects.\nReference the issue in the pull request description and explain the user-visible result.\nIn the pull request, list the validation performed and any remaining TODOs or source gaps.\nDo not push, merge, rewrite history, or close issues unless the user explicitly asks.\nBefore handoff, summarize changed source files, validation results, and anything the next contributor must supply."
-  },
-  {
-    "objectID": "AGENTS.html#issue-driven-work",
-    "href": "AGENTS.html#issue-driven-work",
-    "title": "Repository workflow",
-    "section": "",
-    "text": "Start substantive work with a GitHub issue that states the problem, desired outcome, scope, and important constraints or non-goals. Create one when no existing issue adequately does so.\nCreate an issue-scoped branch from main named issue-&lt;number&gt;-&lt;short-description&gt;. Associate it with the issue through the pull request, and add an issue comment identifying the branch when that helps collaborators.\nKeep the issue current with concise progress comments, design decisions, blockers, and invitations for relevant contributions. Record material decisions in the issue or a versioned document rather than only in chat or review comments.\nKeep the issue, branch, commits, and pull request focused on one coherent outcome. Do not mix content changes with unrelated cleanup or formatting.\nCommit at logical milestones. Use a concise imperative subject, reference the issue, and explain non-obvious rationale in the body.\nBefore every commit, request the user’s review and explicit confirmation unless the user explicitly asked for the commit. Do not commit untested or unreviewed work.\nBefore requesting review, run relevant validation and report what ran, its result, and anything that remains outstanding.\nWhen ready, open a pull request into main. Link the issue so it closes on merge, summarize the user-visible change and validation, and request review.\nMerge only after approval. Then delete the issue branch and confirm the issue is closed. Do not push, merge, force-push, rewrite shared history, close issues, or delete branches without explicit user authorization.\n\nWrite issues, comments, commits, and pull requests in clear, concise language. State the decision, rationale, scope, and validation; link related work where useful. Never disclose credentials, tokens, personal data, sensitive humanitarian data, or other secrets in project collaboration records."
-  },
-  {
-    "objectID": "AGENTS.html#before-you-edit",
-    "href": "AGENTS.html#before-you-edit",
-    "title": "Repository workflow",
-    "section": "",
-    "text": "Read this file, README.md, _quarto.yml, and the files nearest to the requested change.\nCheck git status --short --branch before edits, commits, branch switches, and other Git operations that could affect existing work.\nPreserve unrelated user changes. Never add, alter, delete, or commit them without explicit authorization, and never discard them to simplify a task.\nIf a secret or sensitive record is found, leave it unexposed, recommend rotation or appropriate handling when necessary, and use environment variables or the project-approved secret mechanism."
-  },
-  {
-    "objectID": "AGENTS.html#repository-structure",
-    "href": "AGENTS.html#repository-structure",
-    "title": "Repository workflow",
-    "section": "",
-    "text": "index.qmd: site landing page\nbooks/: all book-length research methods, tutorials, and project documentation\nassets/: shared images and browser assets\n_quarto.yml: global navigation, sidebars, formatting, and execution settings\nreferences.bib: shared bibliography\ndocs/: rendered site published by GitHub Pages\n.github/workflows/publish.yml: publishes the committed docs/ directory from main\n\nA book-like collection has its own directory under books/, an introductory overview.qmd, a toc.qmd, and one file per chapter. Add its overview to the landing-page listing and add a path-scoped sidebar to _quarto.yml."
-  },
-  {
-    "objectID": "AGENTS.html#writing-and-sources",
-    "href": "AGENTS.html#writing-and-sources",
-    "title": "Repository workflow",
-    "section": "",
-    "text": "Write for an informed reader who may be new to the specific method.\nLead with the practical problem, then introduce terminology and technical detail.\nDefine acronyms on first use and use names consistently.\nPrefer short sections, descriptive headings, and meaningful link text.\nDo not invent facts, citations, performance claims, implementation details, or data provenance. Mark unresolved content with an explicit TODO and state what evidence is needed.\nCite primary sources where possible. Add reusable references to references.bib; use direct links sparingly for project pages or resources that do not belong in the bibliography.\nWhen documenting software, treat the active implementation and its resolved configuration as authoritative. Use historical reports for context or explanatory figures, but do not present their settings as the current method.\nDo not refer readers to internal reports or unpublished working plans. Public chapters must stand alone: explain the necessary context, evidence, and caveats in the chapter itself.\nCredit externally sourced images visibly, with the creator or organisation and a source link where available. Project-owned figures and repository material do not need external-style attribution unless the user asks for it.\nPut book-specific images and downloads in that book’s resources/ directory. Use assets/ only for resources shared across the site.\nInclude alt text or an informative caption for meaningful images.\nDo not add source imagery, annotations, derived data, or model artefacts to the repository unless their redistribution status and any relevant sensitivity constraints are clear."
-  },
-  {
-    "objectID": "AGENTS.html#quarto-conventions",
-    "href": "AGENTS.html#quarto-conventions",
-    "title": "Repository workflow",
-    "section": "",
-    "text": "Use .qmd for authored pages and valid YAML front matter.\nUse $...$ for inline LaTeX and $$...$$ for displayed equations.\nUse root-relative source paths in _quarto.yml, following the existing navigation style.\nKeep global defaults in _quarto.yml; add page-level options only when a page genuinely differs.\nFor a listing preview, use a page’s YAML description. If it should not appear in the rendered title block, hide only that page’s title-block description with scoped CSS; retain the metadata for listings and search.\nKeep computational output reproducible. When code changes, render locally so Quarto’s freeze data and generated output stay in sync.\nDo not hand-edit generated files in docs/, _site/, or .quarto/. Generate them with Quarto."
-  },
-  {
-    "objectID": "AGENTS.html#validation",
-    "href": "AGENTS.html#validation",
-    "title": "Repository workflow",
-    "section": "",
-    "text": "Run the narrowest useful checks while editing, then validate the site before handoff:\nquarto render\ngit status --short\nReview warnings, changed files, navigation, internal links, citations, and representative pages in the rendered site. If Quarto or another required dependency is unavailable, report that clearly; do not claim the render passed.\nIf the user already has a Quarto preview running, do not start a competing render. Let that preview regenerate the affected files, inspect its output, and report that validation route instead.\nBecause deployment publishes the committed docs/ directory, include appropriate rendered docs/ changes when a source-page change is ready for review. Do not commit transient _site/ or .quarto/ files."
-  },
-  {
-    "objectID": "AGENTS.html#git-and-review-workflow",
-    "href": "AGENTS.html#git-and-review-workflow",
-    "title": "Repository workflow",
-    "section": "",
-    "text": "Use imperative, specific commit subjects.\nReference the issue in the pull request description and explain the user-visible result.\nIn the pull request, list the validation performed and any remaining TODOs or source gaps.\nDo not push, merge, rewrite history, or close issues unless the user explicitly asks.\nBefore handoff, summarize changed source files, validation results, and anything the next contributor must supply."
-  },
-  {
-    "objectID": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#load-packages",
-    "href": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#load-packages",
-    "title": "Creating Sampling Frames using clusterComposer",
-    "section": "Load packages",
-    "text": "Load packages\nHere we load clusterCompser as well as the sf package for reading and plotting spatial data\n\nlibrary(clusterComposer)\nlibrary(sf)"
-  },
-  {
-    "objectID": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#locate-the-example-data-files",
-    "href": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#locate-the-example-data-files",
-    "title": "Creating Sampling Frames using clusterComposer",
-    "section": "Locate the example data files",
-    "text": "Locate the example data files\nThe code below stores the file path to the existing data saved in the clusterComposer R package folders.\n\nextdata_path &lt;- system.file(\"extdata\", package = \"clusterComposer\")"
-  },
-  {
-    "objectID": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#locate-the-directory-for-output-files",
-    "href": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#locate-the-directory-for-output-files",
-    "title": "Creating Sampling Frames using clusterComposer",
-    "section": "Locate the directory for output files",
-    "text": "Locate the directory for output files\nEdit the below code so that the object output_dir contains the desired folder you would like your sampling frame output files to be saved. The second chunk of code creates a folder called “output”, in your chosen location, if it doesn’t already exist.\n\n# Set the directory in which you would like output files to be saved.\noutput_dir &lt;- \"\"\n\n\n# Create the output folder within this directory if it does not already exist.\noutput_path &lt;- file.path(output_dir, \"output\")\ndir.create(output_path, recursive = TRUE, showWarnings = FALSE)"
-  },
-  {
-    "objectID": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#section-a-regular-road-network-layout-with-buildings-arranged-in-clearly-defined-blocks",
-    "href": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#section-a-regular-road-network-layout-with-buildings-arranged-in-clearly-defined-blocks",
-    "title": "Creating Sampling Frames using clusterComposer",
-    "section": "Section A: regular road network layout with buildings arranged in clearly defined blocks",
-    "text": "Section A: regular road network layout with buildings arranged in clearly defined blocks\nRead in the section boundary and buildings data, then plot them.\n\nAOI_A &lt;- st_read(file.path(extdata_path, \"sectionA.gpkg\"))\nbf_A &lt;- st_read(file.path(extdata_path, \"bfsA.gpkg\"))\n\nplot(st_geometry(AOI_A), border = \"red\", lwd = 2)\nplot(st_geometry(bf_A), add = TRUE, col = \"grey70\", border = \"grey40\")\n\n\n\n\n\n\n\n\n\n\nSection A has a regular grid-like arrangement of blocks of buildings.\nNext, run clusterComposer for Section A.\n\nclusterComposer(\n  aoi = AOI_A,\n  bf_file_path = file.path(extdata_path, \"bfsA.gpkg\"),\n  run_id = \"guatemala_sectionA\",\n  output_file_path = output_path,\n  n_cores = 1\n)\n\nIn these examples, we run clusterComposer separately on each section (spatial area) and examine the results. When multiple sections are processed in a single run, clusterComposer can use parallel processing, with different sections processed simultaneously by different computing cores. Therefore, we generally recommend using the total number of available cores minus one, although fewer cores can be used. Here, only one section is processed at a time, so we use one core (n_cores = 1).\nNow we can read in and plot the sampling frame boundaries produced for Section A. Note that clusterComposer saves files using the run_id followed by _clusters.gpkg. In this example, the file saved is guatemala_sectionA_clusters.gpkg.\n\n# Plot the building footprints.\nplot(\n  st_geometry(bf_A),\n  col = \"grey70\",\n  border = \"grey40\",\n  main = \"Section A sampling frame boundaries\"\n)\n\n# Read in the sampling frame units and add them to the plot.\nsectionA_boundaries &lt;- st_read(\n  file.path(output_path, \"guatemala_sectionA_clusters.gpkg\")\n)\nplot(\n  st_geometry(sectionA_boundaries),\n  add = TRUE,\n  col = NA,\n  border = \"blue\",\n  lwd = 2\n)\n\n\n\n\n\n\n\n\n\n\nNow, plot the population sizes of the clusters.\n\n# clusterComposer calculates the population size for the final cluster\n# boundaries and saves these values in a column called \"pop\".\nplot(\n  sectionA_boundaries[, \"pop\"],\n  main = \"Section A population size per cluster\"\n)\n\n\n\n\n\n\n\n\n\n\nFor comparisons across output sampling frames, it is easier to use standardised population bands and colour coding. Let’s re-plot the population per cluster for Section A.\n\nsectionA_boundaries$pop_band &lt;- cut(\n  sectionA_boundaries[[\"pop\"]],\n  breaks = c(-Inf, 50, 100, 150, 200, 250, 300, 350, Inf),\n  labels = c(\n    \"≤50\", \"51–100\", \"101–150\", \"151–200\",\n    \"201–250\", \"251–300\", \"301–350\", \"&gt;350\"\n  ),\n  include.lowest = TRUE\n)\n\nplot(\n  sectionA_boundaries[\"pop_band\"],\n  pal = c(\n    \"#ffffcc\", \"#d9f0a3\", \"#addd8e\", \"#78c679\",\n    \"#41ab5d\", \"#238443\", \"#006837\", \"#004529\"\n  ),\n  main = \"Section A population size per cluster\"\n)\n\n\n\n\n\n\n\n\n\n\nclusterComposer has a default target population per cluster of 250 people. In our Section A example, clusterComposer has successfully generated clusters with populations that are mostly close to this target. clusterComposer also has default settings for the maximum and minimum population size per cluster, which govern the range in population sizes across clusters. We will show some results for different population parameters later. First, let’s look at two other example urban layouts."
-  },
-  {
-    "objectID": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#section-b-buildings-arranged-in-a-regular-pattern-within-a-more-irregular-road-network",
-    "href": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#section-b-buildings-arranged-in-a-regular-pattern-within-a-more-irregular-road-network",
-    "title": "Creating Sampling Frames using clusterComposer",
-    "section": "Section B: buildings arranged in a regular pattern within a more irregular road network",
-    "text": "Section B: buildings arranged in a regular pattern within a more irregular road network\nRead in the data, plot the section, then run clusterComposer for Section B using the default population settings (target = 250 people; max = 350 people; min 150 people).\n\n# Read in the data.\nAOI_B &lt;- st_read(file.path(extdata_path, \"sectionB.gpkg\"))\nbf_B &lt;- st_read(file.path(extdata_path, \"bfsB.gpkg\"))\n\n# Plot the inputs.\nplot(st_geometry(AOI_B), border = \"red\", lwd = 2)\nplot(st_geometry(bf_B), add = TRUE, col = \"grey70\", border = \"grey40\")\n\nclusterComposer(\n  aoi = AOI_B,\n  bf_file_path = file.path(extdata_path, \"bfsB.gpkg\"),\n  run_id = \"guatemala_sectionB\",\n  output_file_path = output_path,\n  n_cores = 1\n)\n\n\n\n\n\n\n\n\n\n\nPlot the results.\n\n# Plot the building footprints.\nplot(\n  st_geometry(bf_B),\n  col = \"grey70\",\n  border = \"grey40\",\n  main = \"Section B sampling frame boundaries\"\n)\n\n# Read in the sampling frame units and add them to the plot.\nsectionB_boundaries &lt;- st_read(\n  file.path(output_path, \"guatemala_sectionB_clusters.gpkg\")\n)\nplot(\n  st_geometry(sectionB_boundaries),\n  add = TRUE,\n  col = NA,\n  border = \"blue\",\n  lwd = 2\n)\n\n\n\n\n\n\n\n\n\n\n\n# Plot population per cluster.\nsectionB_boundaries$pop_band &lt;- cut(\n  sectionB_boundaries[[\"pop\"]],\n  breaks = c(-Inf, 50, 100, 150, 200, 250, 300, 350, Inf),\n  labels = c(\n    \"≤50\", \"51–100\", \"101–150\", \"151–200\",\n    \"201–250\", \"251–300\", \"301–350\", \"&gt;350\"\n  ),\n  include.lowest = TRUE\n)\n\nplot(\n  sectionB_boundaries[\"pop_band\"],\n  pal = c(\n    \"#ffffcc\", \"#d9f0a3\", \"#addd8e\", \"#78c679\",\n    \"#41ab5d\", \"#238443\", \"#006837\", \"#004529\"\n  ),\n  main = \"Section B population size per cluster\"\n)\n\n\n\n\n\n\n\n\n\n\nWe see that eight of the nine clusters meet the desired population range of 150-350 people. One cluster has a population size slightly below the 150 minimum."
-  },
-  {
-    "objectID": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#section-c-an-irregular-layout-with-variation-in-building-size-and-arrangement",
-    "href": "books/sampling-frames/cluster_composer_tutorial_getting_started.html#section-c-an-irregular-layout-with-variation-in-building-size-and-arrangement",
-    "title": "Creating Sampling Frames using clusterComposer",
-    "section": "Section C: an irregular layout with variation in building size and arrangement",
-    "text": "Section C: an irregular layout with variation in building size and arrangement\nRead in the data, plot the section, then run clusterComposer for Section C using the default population settings (target = 250 people; max = 350 people; min 150 people).\n\n# Read in the data.\nAOI_C &lt;- st_read(file.path(extdata_path, \"sectionC.gpkg\"))\nbf_C &lt;- st_read(file.path(extdata_path, \"bfsC.gpkg\"))\n\n# Plot the inputs.\nplot(st_geometry(AOI_C), border = \"red\", lwd = 2)\nplot(st_geometry(bf_C), add = TRUE, col = \"grey70\", border = \"grey40\")\n\nclusterComposer(\n  aoi = AOI_C,\n  bf_file_path = file.path(extdata_path, \"bfsC.gpkg\"),\n  run_id = \"guatemala_sectionC\",\n  output_file_path = output_path,\n  n_cores = 1\n)\n\n\n\n\n\n\n\n\n\n\nPlot the results.\n\n# Plot the building footprints.\nplot(\n  st_geometry(bf_C),\n  col = \"grey70\",\n  border = \"grey40\",\n  main = \"Section C sampling frame boundaries\"\n)\n\n# Read in the sampling frame units and add them to the plot.\nsectionC_boundaries &lt;- st_read(\n  file.path(output_path, \"guatemala_sectionC_clusters.gpkg\")\n)\nplot(\n  st_geometry(sectionC_boundaries),\n  add = TRUE,\n  col = NA,\n  border = \"blue\",\n  lwd = 2\n)\n\n\n\n\n\n\n\n\n\n\n\n# Plot population per cluster.\nsectionC_boundaries$pop_band &lt;- cut(\n  sectionC_boundaries[[\"pop\"]],\n  breaks = c(-Inf, 50, 100, 150, 200, 250, 300, 350, Inf),\n  labels = c(\n    \"≤50\", \"51–100\", \"101–150\", \"151–200\",\n    \"201–250\", \"251–300\", \"301–350\", \"&gt;350\"\n  ),\n  include.lowest = TRUE\n)\n\nplot(\n  sectionC_boundaries[\"pop_band\"],\n  pal = c(\n    \"#ffffcc\", \"#d9f0a3\", \"#addd8e\", \"#78c679\",\n    \"#41ab5d\", \"#238443\", \"#006837\", \"#004529\"\n  ),\n  main = \"Section C population size per cluster\"\n)\n\n\n\n\n\n\n\n\n\n\nIn this example, eight clusters were generated and all have population within the desired range of 150-350 people."
-  },
-  {
-    "objectID": "books/sampling-frames/cluster_composer_introduction.html",
-    "href": "books/sampling-frames/cluster_composer_introduction.html",
-    "title": "The clusterComposer approach for generating automated spatial sampling frames",
-    "section": "",
-    "text": "The clusterComposer tool (Dooley et al. 2026) creates spatial clusters from building footprints and estimated population counts per building. It is designed to produce clusters that meet specified population thresholds while remaining spatially coherent and practical for field enumeration.\nThe process is summarised below using an example set of building footprints obtained from the Overture Maps Foundation buildings dataset (Overture Maps Foundation, accessed November 2026).\nFigure 1: Example building footprints used as input to the cluster construction process. Data attribution: Overture Maps Foundation, overturemaps.org. © OpenStreetMap contributors."
-  },
-  {
-    "objectID": "books/sampling-frames/cluster_composer_introduction.html#step-1-group-nearby-buildings",
-    "href": "books/sampling-frames/cluster_composer_introduction.html#step-1-group-nearby-buildings",
-    "title": "The clusterComposer approach for generating automated spatial sampling frames",
-    "section": "Step 1: Group nearby buildings",
-    "text": "Step 1: Group nearby buildings\nBuilding footprints are buffered a small amount, and overlapping buffers are merged to create collections of buildings that are in close proximity.\nThe buffer distance is selected adaptively. It is set so that the estimated population of a building collection does not exceed the specified maximum population per cluster, or enumeration zone. Consequently, different building collections may be created using different buffer distances, depending on the local density and distribution of buildings and population.\nThe goal of this first step is to group together buildings in very close proximity without exceeding the set cluster population threshold.\n\n\n\n\n\n\n\n\nFigure 2: Step 1: Buildings are grouped into collections based on proximity and population constraints."
-  },
-  {
-    "objectID": "books/sampling-frames/cluster_composer_introduction.html#step-2-define-coherent-cluster-areas",
-    "href": "books/sampling-frames/cluster_composer_introduction.html#step-2-define-coherent-cluster-areas",
-    "title": "The clusterComposer approach for generating automated spatial sampling frames",
-    "section": "Step 2: Define coherent cluster areas",
-    "text": "Step 2: Define coherent cluster areas\nMinimum-area rectangles are created around the building collections. Rectangles with substantial overlap are then merged.\nThis step helps to define sensible cluster areas and reduces the likelihood that separate building collections become spatially intertwined. The resulting areas provide a clearer spatial structure for the subsequent clustering process.\n\n\n\n\n\n\n\n\nFigure 3: Step 2: Minimum-area rectangles are created around building collections and merged where they overlap substantially."
-  },
-  {
-    "objectID": "books/sampling-frames/cluster_composer_introduction.html#step-3-combine-building-collections-into-clusters",
-    "href": "books/sampling-frames/cluster_composer_introduction.html#step-3-combine-building-collections-into-clusters",
-    "title": "The clusterComposer approach for generating automated spatial sampling frames",
-    "section": "Step 3: Combine building collections into clusters",
-    "text": "Step 3: Combine building collections into clusters\nHierarchical clustering is applied to spatially combine blocks of building collections. This step produces a hierarchical tree of potential clustering options. The tree is examined and the combinations of building collections that meet the desired population range are selected as clusters.\n\n\n\n\n\n\n\n\nFigure 4: Step 3: Hierarchical clustering combines building collections to achieve the target population per cluster."
-  },
-  {
-    "objectID": "books/sampling-frames/cluster_composer_introduction.html#step-4-allocate-gaps-between-clusters",
-    "href": "books/sampling-frames/cluster_composer_introduction.html#step-4-allocate-gaps-between-clusters",
-    "title": "The clusterComposer approach for generating automated spatial sampling frames",
-    "section": "Step 4: Allocate gaps between clusters",
-    "text": "Step 4: Allocate gaps between clusters\nAny small unallocated spaces between clusters are assigned to a neighbouring cluster. Each space is allocated to the neighbouring cluster with which it shares the longest boundary.\nThis produces a complete set of adjoining cluster polygons without small gaps between them.\n\n\n\n\n\n\n\n\nFigure 5: Step 4: Small spaces between clusters are assigned according to the longest shared boundary.\n\n\n\n\n\nThe next step considers the population sizes of clusters, so let’s see what these look like at this stage of the process.\n\n\n\n\n\n\n\n\nFigure 6: Post Step 4 population per cluster."
-  },
-  {
-    "objectID": "books/sampling-frames/cluster_composer_introduction.html#step-5-merge-clusters-below-the-minimum-population-threshold",
-    "href": "books/sampling-frames/cluster_composer_introduction.html#step-5-merge-clusters-below-the-minimum-population-threshold",
-    "title": "The clusterComposer approach for generating automated spatial sampling frames",
-    "section": "Step 5: Merge clusters below the minimum population threshold",
-    "text": "Step 5: Merge clusters below the minimum population threshold\nClusters whose estimated populations fall below the specified minimum are combined with suitable neighbouring clusters. A merge is permitted only when the population of the resulting cluster does not exceed the maximum population threshold.\nWhere several valid neighbouring clusters are available, the function selects the combination that produces the most spatially compact result. This balances the population requirements with the need to create practical cluster shapes.\n\n\n\n\n\n\n\n\nFigure 7: Step 5: Clusters below the minimum population are merged with suitable neighbours."
-  },
-  {
-    "objectID": "books/sampling-frames/cluster_composer_introduction.html#step-6-refine-cluster-boundaries",
-    "href": "books/sampling-frames/cluster_composer_introduction.html#step-6-refine-cluster-boundaries",
-    "title": "The clusterComposer approach for generating automated spatial sampling frames",
-    "section": "Step 6: Refine cluster boundaries",
-    "text": "Step 6: Refine cluster boundaries\nFinally, cluster boundaries are cleaned and refined. The boundaries are adjusted so that they pass around buildings rather than through them, and unnecessary irregularities are removed.\nThis step produces boundaries that are smoother, more interpretable and more suitable for use in mapping and field enumeration.\n\n\n\n\n\n\n\n\nFigure 8: Step 6: Cluster boundaries are refined to follow sensible routes around buildings. Data attribution: Overture Maps Foundation, overturemaps.org. © OpenStreetMap contributors."
-  },
-  {
-    "objectID": "books/sampling-frames/cluster_composer_introduction.html#references",
-    "href": "books/sampling-frames/cluster_composer_introduction.html#references",
-    "title": "The clusterComposer approach for generating automated spatial sampling frames",
-    "section": "References",
-    "text": "References\nDooley, C. A., Clary, C. B., Rhoda, D. A., & Thomson, D. R. (2026). clusterComposer: Generate Bespoke Spatial Sampling Frames from Buildings. R package version 0.1.1. DOI: https://doi.org/10.5281/zenodo.24353237. Repository: https://github.com/cadooley/clusterComposer.\nOverture Maps Foundation. Overture Maps data. https://overturemaps.org/. Accessed November 2026."
-  },
-  {
-    "objectID": "books/sampling-frames/data_processing_gaza.html#calculate-housing-units-per-building",
-    "href": "books/sampling-frames/data_processing_gaza.html#calculate-housing-units-per-building",
-    "title": "Preparing data for generating spatial frames in Gaza",
-    "section": "5. Calculate housing units per building",
-    "text": "5. Calculate housing units per building\nThe buildings data here contains a column HU_tot which gives the original number of housing units in a building. The dataset also contain an estimate of the number of housing units per building that are damaged in HU_damaged_14. Calculate the original number minus those damaged to obtain an estimate of remaining housing units per building.\n\n# if original number of housing units is NA, assume this means 0\nbld_points$HU_tot[is.na(bld_points$HU_tot)] &lt;- 0\n# if number of housing units damaged is NA, assume this means 0 units have been damaged\nbld_points$HU_damaged_14[is.na(bld_points$HU_damaged_14)] &lt;- 0\n# calculate to remaining housing units associated with each building point\nbld_points$hu_update &lt;- bld_points$HU_tot - bld_points$HU_damaged_14",
-    "crumbs": [
-      "Data Prep for Gaza"
-    ]
-  },
-  {
-    "objectID": "books/sampling-frames/data_processing_gaza.html#convert-building-and-tent-point-locations-into-spatial-polygons",
-    "href": "books/sampling-frames/data_processing_gaza.html#convert-building-and-tent-point-locations-into-spatial-polygons",
-    "title": "Preparing data for generating spatial frames in Gaza",
-    "section": "6. Convert building and tent point locations into spatial polygons",
-    "text": "6. Convert building and tent point locations into spatial polygons\nBuffer building points by 5 metres and tent points by 2 metres to create the polygon geometries required by clusterComposer. Combine these into a single spatial object.\n\n# buffer building points\nbld_polys &lt;- st_buffer(bld_points, 5)\n# buffer tent points\ntent_polys &lt;- st_buffer(tent_points, 2)\n\n# bring building and tent polygons into one object\n\n# note we use the column name \"pop_building\" because this is what the clusterComposer function expects, but we'll put count of dwellings per building here\n# specify one housing unit per tent\ntent_polys$pop_building &lt;- 1 \n# rename the column in the building points \nnames(bld_polys)[names(bld_polys)==\"hu_update\"] &lt;- \"pop_building\"\n# rename the buildings geometry column to match that for the tents object\nnames(bld_polys)[names(bld_polys) == attr(bld_polys, \"sf_column\")] &lt;- \"geom\"\nattr(bld_polys, \"sf_column\") &lt;- \"geom\"\n\n# put buildings and tents in the same object, include number of housing units\ndwellings &lt;- rbind(bld_polys[,\"pop_building\"],tent_polys[,\"pop_building\"])\n\nNext, we save the complete dwellings object, covering the full area for which building and tent locations are available. As this object may contain a large number of points, the resulting file can be substantial and may take time to save. Consider subsetting the data to the required area before saving.\n\n# save as gpkg\nst_write(dwellings,paste0(data_dir,cc_input_path,\"dwelling_buffered_points.gpkg\"),delete_dsn=TRUE)",
-    "crumbs": [
-      "Data Prep for Gaza"
-    ]
-  },
-  {
-    "objectID": "books/sampling-frames/data_processing_gaza.html#select-area-for-the-sampling-frame",
-    "href": "books/sampling-frames/data_processing_gaza.html#select-area-for-the-sampling-frame",
-    "title": "Preparing data for generating spatial frames in Gaza",
-    "section": "7. Select area for the sampling frame",
-    "text": "7. Select area for the sampling frame\nWhile clusterComposer is still under development, we recommend generating sampling frames for specific areas and examine outputs before creating frames for large regions.\nSelect the Deir al Balah area at administrative unit level 3 (ADM3).\n\n# test for Deir al Balah\naoi_initial &lt;- admin[admin$ADM3_EN == \"Deir al Balah\", ]\naoi_initial$section_id &lt;- 1:nrow(aoi_initial)",
-    "crumbs": [
-      "Data Prep for Gaza"
-    ]
-  },
-  {
-    "objectID": "books/sampling-frames/data_processing_gaza.html#create-suitable-sections-within-the-area-of-interest",
-    "href": "books/sampling-frames/data_processing_gaza.html#create-suitable-sections-within-the-area-of-interest",
-    "title": "Preparing data for generating spatial frames in Gaza",
-    "section": "8. Create suitable sections within the area of interest",
-    "text": "8. Create suitable sections within the area of interest\nWe now want to focus on creating reasonable areal units that clusterComposer can efficiently process.\nFirst, we count the dwelling locations intersecting each section within the area of interest. Note, this is just counting the number of dwelling locations not the number of housing units as we are more interested in the amount of polygons inside our large units, rather than population as it is the spatial processing that is computationally intensive.\n\n# omit dwellings with zero housing units\ndwellings &lt;- dwellings[!dwellings$pop_building==0,]\n# number of buildings and tents per section\naoi_initial$dwelling_count &lt;- lengths(sf::st_intersects(aoi_initial, dwellings))\n\nPlot the counts of dwellings across the units within the area of interest.\n\n# look at column names\nnames(aoi_initial)\n# plot using an appropriate column name\nplot(aoi_initial[,\"dwelling_count\"],\n     pal = function(n) hcl.colors(n, palette=\"Terrain\",rev=\"TRUE\"),\n     main=\"Counts of occupied dwellings per admin unit\")\n# we can look at the full list the counts of dwellings per section \nsort(aoi_initial$dwelling_count)\n\n\n\n\n\n\n\n\n\n\nIn this example, the range in counts of dwellings per section is 462 to 11,453.\nNext, we want to identify and divide large sections. Start by selecting sections containing more than 2000 dwelling locations and cut these up into smaller sections using roads data.\nTo achieve this, the road geometries and area boundaries are combined, noded, and polygonised to create smaller subsections.\n\n# we don't want to use all the roads for this step as this would create many very small sections so subset to major roads\nroads_major &lt;- roads[roads$highway %in% c(\"trunk_link\",\"trunk\",\"tertiary_link\",\"tertiary\",\"secondary_link\",\"secondary\",\"primary_link\",\"primary\",\"motorway_link\",\"motorway\"),] \n# split areas with more than 800 buildings/tents using roads, prior to running cluster composer\naoi_big &lt;- aoi_initial[aoi_initial$dwelling_count &gt; 2000, ]\nroads_aoi &lt;- st_intersection(roads_major, st_buffer(aoi_big, 50))\nsub_sections &lt;- c(st_geometry(roads_aoi), st_geometry(st_boundary(aoi_big)))\nlines &lt;- st_union(sub_sections)\nlines &lt;- st_node(lines)\npoly_strata &lt;- st_polygonize(lines)\npolygons &lt;- st_collection_extract(poly_strata, \"POLYGON\")\npolygons &lt;- st_cast(polygons, \"POLYGON\")\npolygons_sf &lt;- st_as_sf(polygons)\npolygons_sf &lt;- polygons_sf[!st_is_empty(polygons_sf), ]\npolygons_sf &lt;- st_make_valid(polygons_sf)\npolygons_sf$area &lt;- st_area(polygons_sf)\n\nThe above code creates lots of smaller polygons from the large sections. As the road network was used to split these areas, we now have some undesirable polygons, e.g. thin strips of land between a road edge and the neighbourhod boundary. So, next, we merge these into neighbouring polygons that share the longest boundary.\nThe procedure is repeated until no polygons below a set threshold remain or no further suitable merge can be made. In this example, we set the threshold to be 50,000 m2.\n\n# set area threshold\nthresh &lt;- 50000\n\n# merge small polys into neighbours\nrepeat {\n  small_idx &lt;- which(as.numeric(polygons_sf$area) &lt; thresh)\n  if (length(small_idx) == 0) {\n    break\n  }\n  merged_any &lt;- FALSE\n  for (i in small_idx) {\n    nbr_idx &lt;- st_intersects(polygons_sf[i, ], polygons_sf)[[1]]\n    nbr_idx &lt;- setdiff(nbr_idx, i)\n\n    if (length(nbr_idx) == 0) {\n      next\n    }\n\n    shared_len &lt;- sapply(nbr_idx, function(j) {\n      shared &lt;- st_intersection(\n        st_boundary(st_make_valid(st_geometry(polygons_sf[i, ]))),\n        st_boundary(st_make_valid(st_geometry(polygons_sf[j, ])))\n      )\n      sum(as.numeric(st_length(shared)))\n    })\n\n    if (max(shared_len) == 0) {\n      next\n    }\n\n    target &lt;- nbr_idx[which.max(shared_len)]\n\n    st_geometry(polygons_sf[target, ]) &lt;- st_union(\n      st_make_valid(st_geometry(polygons_sf[target, ])),\n      st_make_valid(st_geometry(polygons_sf[i, ]))\n    )\n\n    polygons_sf &lt;- polygons_sf[-i, ]\n\n    merged_any &lt;- TRUE\n    break\n  }\n\n  if (!merged_any) break\n}\n\npolygons_sf &lt;- polygons_sf[!st_is_empty(polygons_sf), ]\n\nThe aim of this step is to reduce the number of annoying small polygons that are likely to contain very low populations by merging them with neighbouring units. For simplicity, polygons are selected for merging based on an area threshold.\nThis step could be developed to play a more significant role in preparing the data whereby the above code could be adapted to allow merges based on dwelling (or population) counts. This could be an important addition if there are many sections with a low population because the sections we are preparing will be passed to clusterComposer for division into clusters/enumeration zones, and sections that are already small will remain unchanged. Merging them at this stage can therefore help avoid retaining unnecessarily small, low-population units in the final sampling frame.\nTo complete the preparation of suitable sections within our area of interest, recalculate dwelling counts for newly formed sections and add these to the object containing the sections we did not split up.\n\n# count dwelling locations for new polygons\npolygons_sf$dwelling_count &lt;- lengths(sf::st_intersects(polygons_sf, dwellings))\n\n# rename geometry col to match that of aoi\nnames(polygons_sf)[\n  names(polygons_sf) == attr(polygons_sf, \"sf_column\")\n] &lt;- \"geom\"\nattr(polygons_sf, \"sf_column\") &lt;- \"geom\"\n\n# add to previous sections\naoi &lt;- rbind(\n  aoi_initial[aoi_initial$dwelling_count &lt;= 2000,\"dwelling_count\"],\n  polygons_sf[, \"dwelling_count\"]\n)\naoi$area &lt;- st_area(aoi)\naoi$section_id &lt;- 1:nrow(aoi)\n\nPlot the updated sections and their count of dwellings to compare with our plot above (noting the different colour scales).\n\n# plot using an appropriate column name\nplot(aoi[,\"dwelling_count\"],\n     pal = function(n) hcl.colors(n, palette=\"Terrain\",rev=\"TRUE\"),\n     main=\"Counts of occupied dwellings per section\")\n# we can look at the full list the counts of dwellings per section \nsort(aoi$dwelling_count)",
-    "crumbs": [
-      "Data Prep for Gaza"
-    ]
-  },
-  {
-    "objectID": "books/sampling-frames/data_processing_gaza.html#save-the-area-of-interest-sections-optional",
-    "href": "books/sampling-frames/data_processing_gaza.html#save-the-area-of-interest-sections-optional",
-    "title": "Preparing data for generating spatial frames in Gaza",
-    "section": "9. Save the area of interest sections (optional)",
-    "text": "9. Save the area of interest sections (optional)\nSave the area of interest sections as a GeoPackage. The st_write() call is currently commented out. Remove the initial # when ready to write the file.\n\n# save the Areas of Interest\n#st_write(aoi,paste0(data_dir,cc_input_path,\"aoi_DeiralBalah.gpkg\"),delete_dsn=TRUE)",
-    "crumbs": [
-      "Data Prep for Gaza"
     ]
   }
 ]
