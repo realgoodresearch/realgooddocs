@@ -2,6 +2,7 @@
 title: "Creating Sampling Frames using clusterComposer"
 subtitle: "Examples for Three Neighbourhoods in Guatemala City"
 description: "Explore how clusterComposer performs at creating sampling frames for different urban layouts and for different target clusters sizes. This chapter is in the style of a tutorial aimed at getting users started with creating frames."
+author: "Claire Dooley"
 image: "resources/cluster_composer_tutorial_getting_started_hero.png"
 date: last-modified
 date-format: "D MMM YYYY, HH:mm:ss"
@@ -66,8 +67,7 @@ install.packages("pak")
 
 # use the following two lines to install clusterComposer with vignettes available
 Sys.setenv(PKG_BUILD_VIGNETTES = "true")
-pak::pak("cadooley/clusterComposer",dependencies = TRUE)
-
+pak::pak("cadooley/clusterComposer", dependencies = TRUE)
 ```
 
 
@@ -80,7 +80,7 @@ Here we load `clusterCompser` as well as the `sf` package for reading and plotti
 #| label: setup
 
 library(clusterComposer)
-library(sf) 
+library(sf)
 ```
 
 ## Locate the example data files
@@ -221,8 +221,14 @@ sectionA_boundaries$pop_band <- cut(
   sectionA_boundaries[["pop"]],
   breaks = c(-Inf, 50, 100, 150, 200, 250, 300, 350, Inf),
   labels = c(
-    "≤50", "51–100", "101–150", "151–200",
-    "201–250", "251–300", "301–350", ">350"
+    "≤50",
+    "51–100",
+    "101–150",
+    "151–200",
+    "201–250",
+    "251–300",
+    "301–350",
+    ">350"
   ),
   include.lowest = TRUE
 )
@@ -230,8 +236,14 @@ sectionA_boundaries$pop_band <- cut(
 plot(
   sectionA_boundaries["pop_band"],
   pal = c(
-    "#ffffcc", "#d9f0a3", "#addd8e", "#78c679",
-    "#41ab5d", "#238443", "#006837", "#004529"
+    "#ffffcc",
+    "#d9f0a3",
+    "#addd8e",
+    "#78c679",
+    "#41ab5d",
+    "#238443",
+    "#006837",
+    "#004529"
   ),
   main = "Section A population size per cluster"
 )
@@ -327,8 +339,14 @@ sectionB_boundaries$pop_band <- cut(
   sectionB_boundaries[["pop"]],
   breaks = c(-Inf, 50, 100, 150, 200, 250, 300, 350, Inf),
   labels = c(
-    "≤50", "51–100", "101–150", "151–200",
-    "201–250", "251–300", "301–350", ">350"
+    "≤50",
+    "51–100",
+    "101–150",
+    "151–200",
+    "201–250",
+    "251–300",
+    "301–350",
+    ">350"
   ),
   include.lowest = TRUE
 )
@@ -336,8 +354,14 @@ sectionB_boundaries$pop_band <- cut(
 plot(
   sectionB_boundaries["pop_band"],
   pal = c(
-    "#ffffcc", "#d9f0a3", "#addd8e", "#78c679",
-    "#41ab5d", "#238443", "#006837", "#004529"
+    "#ffffcc",
+    "#d9f0a3",
+    "#addd8e",
+    "#78c679",
+    "#41ab5d",
+    "#238443",
+    "#006837",
+    "#004529"
   ),
   main = "Section B population size per cluster"
 )
@@ -433,8 +457,14 @@ sectionC_boundaries$pop_band <- cut(
   sectionC_boundaries[["pop"]],
   breaks = c(-Inf, 50, 100, 150, 200, 250, 300, 350, Inf),
   labels = c(
-    "≤50", "51–100", "101–150", "151–200",
-    "201–250", "251–300", "301–350", ">350"
+    "≤50",
+    "51–100",
+    "101–150",
+    "151–200",
+    "201–250",
+    "251–300",
+    "301–350",
+    ">350"
   ),
   include.lowest = TRUE
 )
@@ -442,8 +472,14 @@ sectionC_boundaries$pop_band <- cut(
 plot(
   sectionC_boundaries["pop_band"],
   pal = c(
-    "#ffffcc", "#d9f0a3", "#addd8e", "#78c679",
-    "#41ab5d", "#238443", "#006837", "#004529"
+    "#ffffcc",
+    "#d9f0a3",
+    "#addd8e",
+    "#78c679",
+    "#41ab5d",
+    "#238443",
+    "#006837",
+    "#004529"
   ),
   main = "Section C population size per cluster"
 )
@@ -531,21 +567,34 @@ section_boundaries4 <- st_read(
 # Classify clusters into fixed population bands.
 pop_breaks <- c(-Inf, 100, 200, 300, 400, 500, 600, Inf)
 pop_labels <- c(
-  "≤100", "101–200", "201–300", "301–400",
-  "401–500", "501–600", ">600"
+  "≤100",
+  "101–200",
+  "201–300",
+  "301–400",
+  "401–500",
+  "501–600",
+  ">600"
 )
 
 section_boundaries1$pop_band <- cut(
-  section_boundaries1[["pop"]], pop_breaks, labels = pop_labels
+  section_boundaries1[["pop"]],
+  pop_breaks,
+  labels = pop_labels
 )
 section_boundaries2$pop_band <- cut(
-  section_boundaries2[["pop"]], pop_breaks, labels = pop_labels
+  section_boundaries2[["pop"]],
+  pop_breaks,
+  labels = pop_labels
 )
 section_boundaries3$pop_band <- cut(
-  section_boundaries3[["pop"]], pop_breaks, labels = pop_labels
+  section_boundaries3[["pop"]],
+  pop_breaks,
+  labels = pop_labels
 )
 section_boundaries4$pop_band <- cut(
-  section_boundaries4[["pop"]], pop_breaks, labels = pop_labels
+  section_boundaries4[["pop"]],
+  pop_breaks,
+  labels = pop_labels
 )
 
 # Plot the results.
