@@ -2,7 +2,7 @@
 title: "Preparing data for generating spatial frames in Gaza"
 subtitle: "Creating building footprint-like data from information on damaged buildings and tented accommodation"
 description: "Where conventional building footprints do not adequately represent inhabited locations, additional data are needed to create accurate spatial sampling frames. This tutorial prepares an input dataset that reflects the current distribution of Gaza’s population, including people living in tents and areas affected by building damage or destruction. The resulting dataset is used with clusterComposer to generate a spatial sampling frame."
-image: "resources/sampling-frames-hero-placeholder.svg"
+image: "resources/data_processing_gaza_hero.png"
 author: "Claire Dooley"
 date: last-modified
 date-format: "D MMM YYYY, HH:mm:ss"
@@ -19,7 +19,7 @@ execute:
 }
 </style>
 
-![](resources/data_processing_gaza_hero.png){fig-align="center" width="90%"}
+![](resources/data_processing_gaza_hero.png){fig-align="center" width="100%"}
 
 ## Introduction
 
@@ -70,7 +70,9 @@ library(ggplot2)
 
 ## 3. Read the input datasets
 
-Read the building locations (UNOSAT, 2025), tent locations (Zhang et al. 2026), administrative boundaries (UNOCHA 2025), and road network (HOTOSM 2025). The road dataset is then restricted to roads within the Gaza Strip. 
+Read the building locations ([UNOSAT, 2025](https://unosat.org/products/4213)), tent locations ([Zhang et al. 2026](https://data.realgoodresearch.com/api/v1/datasets/6be51cd8-6c93-409f-a515-f3b27bb5a956/content?ticket=eyJkYXRhc2V0X2lkIjoiNmJlNTFjZDgtNmM5My00MDlmLWE1MTUtZjNiMjdiYjVhOTU2IiwiZXhwIjoxNzk1ODgyNDI1fQ.0b3fb2af1b7992ad7837c398cbb547de4156440eeb8010225248a69f61c505ed&disposition=inline)), administrative boundaries ([UNOCHA 2025](https://data.humdata.org/dataset/gaza-strip-neighbourhoods)), and road network ([HOTOSM 2025](https://data.humdata.org/dataset/hotosm_pse_roads)). Note that we use administrative level 3 boundaries in this example which are not currently publicly available.  
+
+The road dataset is then restricted to roads within the Gaza Strip. 
 
 ```{r read-input-data}
 # read in data
@@ -100,8 +102,8 @@ names(admin)
 # plot using an appropriate column name
 plot(admin[,"ADM3_EN"])
 ```
-```{r}
-#| label: gaza-admin-boundaries-figure
+
+```{r admin-boundaries-figure}
 #| eval: true
 #| echo: false
 #| out-width: 80%
@@ -209,8 +211,8 @@ plot(aoi_initial[,"dwelling_count"],
 # we can look at the full list the counts of dwellings per section 
 sort(aoi_initial$dwelling_count)
 ```
-```{r}
-#| label: gaza-dwellings-per-admin-figure
+
+```{r dwellings-per-admin-figure}
 #| eval: true
 #| echo: false
 #| out-width: 80%
@@ -331,8 +333,8 @@ plot(aoi[,"dwelling_count"],
 # we can look at the full list the counts of dwellings per section 
 sort(aoi$dwelling_count)
 ```
-```{r}
-#| label: gaza-dwellings-per-section-figure
+
+```{r dwellings-per-section-figure}
 #| eval: true
 #| echo: false
 #| out-width: 80%
@@ -350,7 +352,7 @@ Save the area of interest sections as a GeoPackage. The `st_write()` call is cur
 #st_write(aoi,paste0(data_dir,cc_input_path,"aoi_DeiralBalah.gpkg"),delete_dsn=TRUE)
 ```
 
-## 10. Create sampling frame from `clusterComposer`
+## 10. Create sampling frame from clusterComposer
 
 In this example, we work with number of housing units and so this is the unit of measure for our population parameters. We set the target population per cluster/enumeration zone (`pop_per_EZ` parameter) to 150 housing units and we set our maximum and minimum population per cluster/enumeration zone to 200 and 100 housing units, respectively.
 
@@ -368,7 +370,7 @@ clusterComposer(
   min_pop_per_EZ = 100,
   n_cores = ncores,
   initial_buffer_dist_max = 50,
-  initial_buffer_dist_min = 50/8,
+  initial_buffer_dist_min = 50/16,
   delete_temp_files = FALSE
 )
 ```
@@ -377,16 +379,60 @@ Now we can read in the sampling frame and take a look at the results.
 
 ``` {r results}
 # read in the frame
-sframe <- st_read(paste0(data_dir, cc_output_path,"gaza_dab_20261128_clusters.gpkg"))
+sframe <- st_read(paste0(data_dir, cc_output_path,"gaza_dab_20261128_broadinitbuff_clusters.gpkg"))
 
 # the sframe has a column "pop" which in this example is number of housing units
-# plot number of housing units per cluster
-plot(sframe[,"pop"], main = "Number of housing units per cluster")
 # plot histogram of housing units per cluster
 hist(sframe$pop,xlab = "Housing units per cluster",main = "Histogram of housing units per cluster",breaks=100)
+abline(v = 150, col = "red", lwd = 2)
+abline(v = c(100, 200), col = "red", lty = 2, lwd = 2)
 # count how many clusters 
-length(sframe$pop[sframe$pop<100])
-length(sframe$pop[sframe$pop>=100 & sframe$pop<=200])
-length(sframe$pop[sframe$pop>200])
+nrow(sframe) # total number of cluster
+
 ```
+
+```{r hist-hu-per-clust-figure}
+#| eval: true
+#| echo: false
+#| out-width: 80%
+#| fig-align: center
+
+knitr::include_graphics("resources/gaza_hist_hu_per_clust.png")
+```
+
+There are a total of 178 clusters (or enumeration zones) in the output sampling frame. The histogram of housing units per cluster shows that most clusters (72%) have a number of housing units within the desired range of 100-200. This is a great result but ideally we want the percentage of clusters meeting the desired range to be closer to 100%! Notably, there are two clusters with a very large number of housing units indicating that clusterComposer was not able to successfully split these further.  
+
+Let's categorise the number of housing units per cluster as low, within range or high, and then map the results.
+
+``` {r map-results}
+# create a new column for the categories
+sframe$pop_category <- cut(
+  sframe$pop,
+  breaks = c(-Inf, 100, 200, Inf),
+  right = FALSE,
+  labels = c("Below 100","100–200","Above 200")
+)
+
+# count clusters in the different categories
+table(sframe$pop_category, useNA = "ifany")
+
+# map
+plot(sframe[,"pop_category"], main = "Number of housing units per cluster")
+
+```
+
+```{r hu-per-clust-figure}
+#| eval: true
+#| echo: false
+#| out-width: 80%
+#| fig-align: center
+
+knitr::include_graphics("resources/gaza_hu_per_clust.png")
+```
+
+From the map we can identify which clusters are outside of the desired range of housing units per cluster. Next, we would want to consider whether further splitting or merging of these clusters would be appropriate. We would also want to evaluate the boundaries and assess their suitability for survey field work and or census enumeration.
+
+This tutorial demonstrates how a sampling frame can be generated using dwelling points in the absence of accurate building footprints. As `clusterComposer` was developed to construct frames from building footprints, further work is needed to test and develop the approach to optimise creating clusters from building points. 
+
+
 

@@ -69,11 +69,11 @@ website:
           href: books/sampling-frames/overview.qmd
         - text: "Table of Contents"
           href: books/sampling-frames/toc.qmd
-        - text: "clusterComposer"
+        - text: "clusterComposer Approach"
           href: books/sampling-frames/cluster_composer.qmd
-        - text: "Input Data"
+        - text: "Getting started with clusterComposer"
           href: books/sampling-frames/data_processing_general.qmd
-        - text: "Input Data for Gaza"
+        - text: "Data Prep for Gaza"
           href: books/sampling-frames/data_processing_gaza.qmd
     - id: tent-mapping-sidebar
       title: "Tent Mapping"

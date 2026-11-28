@@ -1,7 +1,7 @@
 ---
 title: "The clusterComposer approach for generating automated spatial sampling frames"
 description: "A look at the inner workings of clusterComposer through a step-by-step guide."
-image: "resources/sampling-frames-hero-placeholder.svg"
+image: "resources/cluster-composer-introduction-hero.png"
 date: last-modified
 date-format: "D MMM YYYY, HH:mm:ss"
 format:
@@ -15,7 +15,7 @@ format:
 }
 </style>
 
-![](resources/cluster-composer-introduction-hero.png){fig-align="center" width="90%"}
+![](resources/cluster-composer-introduction-hero.png){fig-align="center" width="100%"}
 
 The clusterComposer tool ([Dooley et al. 2026](https://github.com/cadooley/clusterComposer)) creates spatial clusters from building footprints and estimated population counts per building. It is designed to produce clusters that meet specified population thresholds while remaining spatially coherent and practical for field enumeration.
 

@@ -2,7 +2,7 @@
 title: "Creating Sampling Frames using clusterComposer"
 subtitle: "Examples for Three Neighbourhoods in Guatemala City"
 description: "Explore how clusterComposer performs at creating sampling frames for different urban layouts and for different target clusters sizes. This chapter is in the style of a tutorial aimed at getting users started with creating frames."
-image: "resources/sampling-frames-hero-placeholder.svg"
+image: "resources/cluster_composer_tutorial_getting_started_hero.png"
 date: last-modified
 date-format: "D MMM YYYY, HH:mm:ss"
 format:
@@ -21,7 +21,7 @@ execute:
 }
 </style>
 
-![](resources/cluster_composer_tutorial_getting_started_hero.png){fig-align="center" width="90%"}
+![](resources/cluster_composer_tutorial_getting_started_hero.png){fig-align="center" width="100%"}
 
 ```{r}
 #| label: setup-options

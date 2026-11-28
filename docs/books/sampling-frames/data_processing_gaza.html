@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Claire Dooley">
-<meta name="description" content="A short description for the table of contents.">
+<meta name="description" content="Where conventional building footprints do not adequately represent inhabited locations, additional data are needed to create accurate spatial sampling frames. This tutorial prepares an input dataset that reflects the current distribution of Gaza’s population, including people living in tents and areas affected by building damage or destruction. The resulting dataset is used with clusterComposer to generate a spatial sampling frame.">
 
-<title>Input Data for Gaza – Real Good Docs</title>
+<title>Preparing data for generating spatial frames in Gaza – Real Good Docs</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -162,7 +162,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../books/sampling-frames/data_processing_gaza.html">Input Data for Gaza</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../books/sampling-frames/data_processing_gaza.html">Data Prep for Gaza</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -188,20 +188,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../books/sampling-frames/cluster_composer.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">clusterComposer</span></a>
+  <a href="../../books/sampling-frames/cluster_composer.qmd" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">clusterComposer Approach</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../books/sampling-frames/data_processing_general.qmd" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Input Data</span></a>
+ <span class="menu-text">Getting started with clusterComposer</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../books/sampling-frames/data_processing_gaza.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Input Data for Gaza</span></a>
+ <span class="menu-text">Data Prep for Gaza</span></a>
   </div>
 </li>
     </ul>
@@ -219,18 +219,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#install-and-load-the-required-packages" id="toc-install-and-load-the-required-packages" class="nav-link" data-scroll-target="#install-and-load-the-required-packages">2. Install and load the required packages</a></li>
   <li><a href="#read-the-input-datasets" id="toc-read-the-input-datasets" class="nav-link" data-scroll-target="#read-the-input-datasets">3. Read the input datasets</a></li>
   <li><a href="#transform-the-spatial-datasets" id="toc-transform-the-spatial-datasets" class="nav-link" data-scroll-target="#transform-the-spatial-datasets">4. Transform the spatial datasets</a></li>
-  <li><a href="#remove-buildings-identified-as-having-no-housing-units-due-to-destructiondamage" id="toc-remove-buildings-identified-as-having-no-housing-units-due-to-destructiondamage" class="nav-link" data-scroll-target="#remove-buildings-identified-as-having-no-housing-units-due-to-destructiondamage">5. Remove buildings identified as having no housing units due to destruction/damage</a></li>
-  <li><a href="#prepare-the-building-and-tent-input" id="toc-prepare-the-building-and-tent-input" class="nav-link" data-scroll-target="#prepare-the-building-and-tent-input">6. Prepare the building and tent input</a></li>
-  <li><a href="#select-area-for-sampling-frame" id="toc-select-area-for-sampling-frame" class="nav-link" data-scroll-target="#select-area-for-sampling-frame">7. Select area for sampling frame</a></li>
-  <li><a href="#count-buildings-and-tents-within-each-section" id="toc-count-buildings-and-tents-within-each-section" class="nav-link" data-scroll-target="#count-buildings-and-tents-within-each-section">8. Count buildings and tents within each section</a></li>
-  <li><a href="#identify-and-divide-large-sections" id="toc-identify-and-divide-large-sections" class="nav-link" data-scroll-target="#identify-and-divide-large-sections">9. Identify and divide large sections</a></li>
-  <li><a href="#recalculate-section-counts" id="toc-recalculate-section-counts" class="nav-link" data-scroll-target="#recalculate-section-counts">10. Recalculate section counts</a></li>
-  <li><a href="#reassemble-the-area-of-interest" id="toc-reassemble-the-area-of-interest" class="nav-link" data-scroll-target="#reassemble-the-area-of-interest">11. Reassemble the area of interest</a></li>
-  <li><a href="#check-sections-with-low-populations" id="toc-check-sections-with-low-populations" class="nav-link" data-scroll-target="#check-sections-with-low-populations">12. Check sections with low populations</a></li>
-  <li><a href="#save-the-area-of-interest-sections" id="toc-save-the-area-of-interest-sections" class="nav-link" data-scroll-target="#save-the-area-of-interest-sections">13. Save the area-of-interest sections</a></li>
-  <li><a href="#create-sampling-frame-from-clustercomposer" id="toc-create-sampling-frame-from-clustercomposer" class="nav-link" data-scroll-target="#create-sampling-frame-from-clustercomposer">14. Create sampling frame from <code>clusterComposer</code></a></li>
-  <li><a href="#evaluating-results" id="toc-evaluating-results" class="nav-link" data-scroll-target="#evaluating-results">15. Evaluating results</a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  <li><a href="#calculate-housing-units-per-building" id="toc-calculate-housing-units-per-building" class="nav-link" data-scroll-target="#calculate-housing-units-per-building">5. Calculate housing units per building</a></li>
+  <li><a href="#convert-building-and-tent-point-locations-into-spatial-polygons" id="toc-convert-building-and-tent-point-locations-into-spatial-polygons" class="nav-link" data-scroll-target="#convert-building-and-tent-point-locations-into-spatial-polygons">6. Convert building and tent point locations into spatial polygons</a></li>
+  <li><a href="#select-area-for-the-sampling-frame" id="toc-select-area-for-the-sampling-frame" class="nav-link" data-scroll-target="#select-area-for-the-sampling-frame">7. Select area for the sampling frame</a></li>
+  <li><a href="#create-suitable-sections-within-the-area-of-interest" id="toc-create-suitable-sections-within-the-area-of-interest" class="nav-link" data-scroll-target="#create-suitable-sections-within-the-area-of-interest">8. Create suitable sections within the area of interest</a></li>
+  <li><a href="#save-the-area-of-interest-sections-optional" id="toc-save-the-area-of-interest-sections-optional" class="nav-link" data-scroll-target="#save-the-area-of-interest-sections-optional">9. Save the area of interest sections (optional)</a></li>
+  <li><a href="#create-sampling-frame-from-clustercomposer" id="toc-create-sampling-frame-from-clustercomposer" class="nav-link" data-scroll-target="#create-sampling-frame-from-clustercomposer">10. Create sampling frame from clusterComposer</a></li>
   </ul>
 </nav>
     </div>
@@ -239,13 +233,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Input Data for Gaza</h1>
-<p class="subtitle lead">Subtitle</p>
+<h1 class="title">Preparing data for generating spatial frames in Gaza</h1>
+<p class="subtitle lead">Creating building footprint-like data from information on damaged buildings and tented accommodation</p>
 </div>
 
 <div>
   <div class="description">
-    A short description for the table of contents.
+    Where conventional building footprints do not adequately represent inhabited locations, additional data are needed to create accurate spatial sampling frames. This tutorial prepares an input dataset that reflects the current distribution of Gaza’s population, including people living in tents and areas affected by building damage or destruction. The resulting dataset is used with clusterComposer to generate a spatial sampling frame.
   </div>
 </div>
 
@@ -262,7 +256,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">25 Nov 2026, 15:03:14</p>
+      <p class="date">28 Nov 2026, 17:17:49</p>
     </div>
   </div>
   
@@ -281,18 +275,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </style>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="resources/sampling-frames-hero-placeholder.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
+<p><img src="resources/data_processing_gaza_hero.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
 </figure>
 </div>
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>This tutorial demonstrates how to generate a spatial sampling frame from building and tent locations data using the <code>clusterComposer</code> R package.</p>
-<p><code>clusterComposer</code> has been designed to derive sampling frames from building footprints. Each unit is created to meet a target population while having clear boundaries that identify the buildings included and are reasonably navigable by field teams. Since ****, in Gaza, building footprints alone are not very helpful for understanding the distribution of population across space. Instead we can use buffered building and tent point location to create a pseudo building footprints dataset from which <code>clusterComposer</code> can generate a spatial sampling frame.</p>
-<p>The example covered in this tutorial creates a spatial sampling frame for Deir al Balah using building locations, tent locations, neighbourhood boundaries, and a road network. The neighbourhood boundaries and roads data are used to create sections. The building and tent points data are converted into dwelling polygons and each assigned a population count. The <code>clusterComposer</code> function is applied to build clusters of dwellings within each section that meet a target population sise of 250 people. At the end of the tutorial, the results are evaluated.</p>
+<p>This tutorial demonstrates how to generate a spatial sampling frame from building and tent location data using the <code>clusterComposer</code> R package.</p>
+<p>While <code>clusterComposer</code> was originally designed to derive sampling frames from building footprints, available footprint datasets do not adequately represent the current distribution of inhabited dwellings in Gaza. This tutorial therefore demonstrates an alternative workflow that uses locations of tent and buildings that are known to contain housing units as a substitute for building footprints. We then show how to use this alternative dataset to create a sampling frame.</p>
+<p>The example covered in this tutorial creates a spatial sampling frame for Deir al Balah using building locations, tent locations, neighbourhood boundaries, and a road network. The neighbourhood boundaries and roads data are used to create sections. The building and tent points data are converted into dwelling polygons and each polygon has an associated number of housing units based on building damage data. The <code>clusterComposer</code> function is applied to build clusters of dwellings within each section that meet a target size of 150 housing units. At the end of the tutorial, the results are evaluated.</p>
 </section>
 <section id="define-file-paths" class="level2">
 <h2 class="anchored" data-anchor-id="define-file-paths">1. Define file paths</h2>
-<p>Define the root data directory and the relative paths to the building, tent, administrative boundary, road, input, and output data.</p>
+<p>Define the root data directory and the relative paths to the building, tent, administrative boundary and road datasets, together with the paths where intermediate data and final outputs will be saved.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>data_dir <span class="ot">&lt;-</span> <span class="st">""</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -300,20 +294,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>tents_filepath <span class="ot">&lt;-</span> <span class="st">"raw/"</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>admin_filepath <span class="ot">&lt;-</span> <span class="st">"raw/"</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>roads_path <span class="ot">&lt;-</span> <span class="st">"raw/"</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>cc_input_path <span class="ot">&lt;-</span> <span class="st">"in/"</span> <span class="co"># create before saving first input file below</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>cc_output_path <span class="ot">&lt;-</span> <span class="st">"out/"</span> <span class="co">#</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>cc_input_path <span class="ot">&lt;-</span> <span class="st">"in/"</span> </span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>cc_output_path <span class="ot">&lt;-</span> <span class="st">"out/"</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="install-and-load-the-required-packages" class="level2">
 <h2 class="anchored" data-anchor-id="install-and-load-the-required-packages">2. Install and load the required packages</h2>
-<p>The dependencies used internally by <code>clusterComposer</code> are installed automatically when the package is installed. The installation line only needs to be run when installing or updating <code>clusterComposer</code>. It does not need to be run every time the analysis is started.</p>
+<p>The code below install the <code>pak</code> R package. The <code>pak</code> function is then used to install <code>clusterComposer</code>. You only ever need to run code to install packages the first time you are using them or to update them so you do not need to run this code every time a new analysis or new session of R is started.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install "pak" if not installed</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">#install.packages("pak")</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"pak"</span>)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># use pak to install clusterComposer</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"cadooley/clusterComposer"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>The remaining packages are used for data preparation, running <code>clusterComposer</code>, and exploring the results.</p>
+<p>Load packages needed for data preparation, running <code>clusterComposer</code>, and exploring the results.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># libraries for data prep, generating sampling frame &amp; exploration of results</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
@@ -325,7 +319,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="read-the-input-datasets" class="level2">
 <h2 class="anchored" data-anchor-id="read-the-input-datasets">3. Read the input datasets</h2>
-<p>Read the building locations (UNOSAT, 2025), tent locations (), administrative boundaries (), and road network (PA MOP, JRJ &amp; OCHA, 2021). The road dataset is then restricted to roads within the Gaza Strip.</p>
+<p>Read the building locations (<a href="https://unosat.org/products/4213">UNOSAT, 2025</a>), tent locations (<a href="https://data.realgoodresearch.com/api/v1/datasets/6be51cd8-6c93-409f-a515-f3b27bb5a956/content?ticket=eyJkYXRhc2V0X2lkIjoiNmJlNTFjZDgtNmM5My00MDlmLWE1MTUtZjNiMjdiYjVhOTU2IiwiZXhwIjoxNzk1ODgyNDI1fQ.0b3fb2af1b7992ad7837c398cbb547de4156440eeb8010225248a69f61c505ed&amp;disposition=inline">Zhang et al.&nbsp;2026</a>), administrative boundaries (<a href="https://data.humdata.org/dataset/gaza-strip-neighbourhoods">UNOCHA 2025</a>), and road network (<a href="https://data.humdata.org/dataset/hotosm_pse_roads">HOTOSM 2025</a>). Note that we use administrative level 3 boundaries in this example which are not currently publicly available.</p>
+<p>The road dataset is then restricted to roads within the Gaza Strip.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># read in data</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>bld_points <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="fu">paste0</span>(</span>
@@ -336,239 +331,318 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>tent_points <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="fu">paste0</span>(</span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  data_dir,</span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  tents_filepath,</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"gaza_tent_points_20260805.gpkg"</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"gaza_tent_points_20261016.gpkg"</span></span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>))</span>
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>admin <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="fu">paste0</span>(</span>
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  data_dir,</span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  admin_filepath,</span>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="st">"gaza_neighbourhood_boundaries.gpkg"</span></span>
 <span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>))</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>roads <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="fu">paste0</span>(data_dir, roads_path, <span class="st">"Road_network_oPt.shp"</span>))</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>roads <span class="ot">&lt;-</span> roads[roads<span class="sc">$</span>Region <span class="sc">==</span> <span class="st">"Gaza Strip"</span>, ]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>roads <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="fu">paste0</span>(data_dir, roads_path,<span class="st">"roads.gpkg"</span>))</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>roads <span class="ot">&lt;-</span> roads[roads<span class="sc">$</span>adm1_name <span class="sc">==</span> <span class="st">"Gaza Strip"</span>, ]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Plot your administrative units to look at their size and layout. The image below is based on the boundaries used in this tutorial - your plot will differ when using another boundary dataset.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># look at column names</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(admin)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># plot using an appropriate column name</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(admin[,<span class="st">"ADM3_EN"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="resources/gaza_adminBoundaries.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
 </div>
 </section>
 <section id="transform-the-spatial-datasets" class="level2">
 <h2 class="anchored" data-anchor-id="transform-the-spatial-datasets">4. Transform the spatial datasets</h2>
 <p>Transform all spatial datasets to EPSG:32636 so that spatial operations and distance-based calculations are performed in a projected coordinate reference system with metre-based units.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># espg 32636</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>bld_points <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(bld_points, <span class="dv">32636</span>)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>tent_points <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(tent_points, <span class="dv">32636</span>)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>admin <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(admin, <span class="dv">32636</span>)</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>roads <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(roads, <span class="dv">32636</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># buildings data includes a thirs coordinate for each point which gives height/elevation information</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># this is simply 0 for most points, so let's remove it as it is not relevant to our analysis</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>bld_points <span class="ot">&lt;-</span> <span class="fu">st_zm</span>(bld_points, <span class="at">drop =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># espg 32636</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>bld_points <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(bld_points, <span class="dv">32636</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>tent_points <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(tent_points, <span class="dv">32636</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>admin <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(admin, <span class="dv">32636</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>roads <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(roads, <span class="dv">32636</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="remove-buildings-identified-as-having-no-housing-units-due-to-destructiondamage" class="level2">
-<h2 class="anchored" data-anchor-id="remove-buildings-identified-as-having-no-housing-units-due-to-destructiondamage">5. Remove buildings identified as having no housing units due to destruction/damage</h2>
-<p>Calculate the updated number of housing units and remove buildings with no remaining housing units.</p>
+<section id="calculate-housing-units-per-building" class="level2">
+<h2 class="anchored" data-anchor-id="calculate-housing-units-per-building">5. Calculate housing units per building</h2>
+<p>The buildings data here contains a column <code>HU_tot</code> which gives the original number of housing units in a building. The dataset also contain an estimate of the number of housing units per building that are damaged in <code>HU_damaged_14</code>. Calculate the original number minus those damaged to obtain an estimate of remaining housing units per building.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># omit blds with no housing units</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>bld_points<span class="sc">$</span>HU_update <span class="ot">&lt;-</span> bld_points<span class="sc">$</span>HU_tot <span class="sc">-</span> bld_points<span class="sc">$</span>HU_damaged_14</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>bld_points <span class="ot">&lt;-</span> bld_points[bld_points<span class="sc">$</span>HU_update <span class="sc">&gt;</span> <span class="dv">0</span>, ]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># if original number of housing units is NA, assume this means 0</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>bld_points<span class="sc">$</span>HU_tot[<span class="fu">is.na</span>(bld_points<span class="sc">$</span>HU_tot)] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># if number of housing units damaged is NA, assume this means 0 units have been damaged</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>bld_points<span class="sc">$</span>HU_damaged_14[<span class="fu">is.na</span>(bld_points<span class="sc">$</span>HU_damaged_14)] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co"># calculate to remaining housing units associated with each building point</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>bld_points<span class="sc">$</span>hu_update <span class="ot">&lt;-</span> bld_points<span class="sc">$</span>HU_tot <span class="sc">-</span> bld_points<span class="sc">$</span>HU_damaged_14</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="prepare-the-building-and-tent-input" class="level2">
-<h2 class="anchored" data-anchor-id="prepare-the-building-and-tent-input">6. Prepare the building and tent input</h2>
-<p>Combine the building and tent locations into a single spatial object. Each point is buffered by two metres to create the polygon geometries required by <code>clusterComposer</code>. It may be useful to have different buffers for buildings and tents in which case <code>st_zm()</code> and <code>st_buffer()</code> can be applied separately to the buildings and tents, followed by the step to bring them into the same object.</p>
-<p>For this example, every building or tent is assigned a population of five. This could be replaced with an appropriate population estimate before producing a final sampling frame.</p>
+<section id="convert-building-and-tent-point-locations-into-spatial-polygons" class="level2">
+<h2 class="anchored" data-anchor-id="convert-building-and-tent-point-locations-into-spatial-polygons">6. Convert building and tent point locations into spatial polygons</h2>
+<p>Buffer building points by 5 metres and tent points by 2 metres to create the polygon geometries required by <code>clusterComposer</code>. Combine these into a single spatial object.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># save all points into one gpgk</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>bf <span class="ot">&lt;-</span> <span class="fu">st_sf</span>(<span class="at">geometry =</span> <span class="fu">c</span>(<span class="fu">st_geometry</span>(bld_points), <span class="fu">st_geometry</span>(tent_points)))</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>bf <span class="ot">&lt;-</span> <span class="fu">st_zm</span>(bf, <span class="at">drop =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>bf <span class="ot">&lt;-</span> <span class="fu">st_buffer</span>(bf, <span class="dv">2</span>)</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>bf<span class="sc">$</span>pop_building <span class="ot">&lt;-</span> <span class="dv">5</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co"># save as gpkg</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">#st_write(bf,paste0(data_dir,cc_input_path,"bld_tent_points.gpkg"),delete_dsn=TRUE)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># buffer building points</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>bld_polys <span class="ot">&lt;-</span> <span class="fu">st_buffer</span>(bld_points, <span class="dv">5</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co"># buffer tent points</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>tent_polys <span class="ot">&lt;-</span> <span class="fu">st_buffer</span>(tent_points, <span class="dv">2</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co"># bring building and tent polygons into one object</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co"># note we use the column name "pop_building" because this is what the clusterComposer function expects, but we'll put count of dwellings per building here</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co"># specify one housing unit per tent</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>tent_polys<span class="sc">$</span>pop_building <span class="ot">&lt;-</span> <span class="dv">1</span> </span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="co"># rename the column in the building points </span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(bld_polys)[<span class="fu">names</span>(bld_polys)<span class="sc">==</span><span class="st">"hu_update"</span>] <span class="ot">&lt;-</span> <span class="st">"pop_building"</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="co"># rename the buildings geometry column to match that for the tents object</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(bld_polys)[<span class="fu">names</span>(bld_polys) <span class="sc">==</span> <span class="fu">attr</span>(bld_polys, <span class="st">"sf_column"</span>)] <span class="ot">&lt;-</span> <span class="st">"geom"</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(bld_polys, <span class="st">"sf_column"</span>) <span class="ot">&lt;-</span> <span class="st">"geom"</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="co"># put buildings and tents in the same object, include number of housing units</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>dwellings <span class="ot">&lt;-</span> <span class="fu">rbind</span>(bld_polys[,<span class="st">"pop_building"</span>],tent_polys[,<span class="st">"pop_building"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>The final <code>st_write()</code> line is commented out. Remove the initial <code>#</code> when ready to save the prepared input as a GeoPackage.</p>
-</section>
-<section id="select-area-for-sampling-frame" class="level2">
-<h2 class="anchored" data-anchor-id="select-area-for-sampling-frame">7. Select area for sampling frame</h2>
-<p>Note that while <code>clusterComposer</code> is still under development, we recommend generating sampling frames for specific areas rather than whole regions.</p>
-<p>Select the Deir al Balah area at administrative unit level 3 (ADM3). Columns are also created to store the number of buildings and tents in each section.</p>
+<p>Next, we save the complete dwellings object, covering the full area for which building and tent locations are available. As this object may contain a large number of points, the resulting file can be substantial and may take time to save. Consider subsetting the data to the required area before saving.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># test for Deir al Balah</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>aoi <span class="ot">&lt;-</span> admin[admin<span class="sc">$</span>ADM3_EN <span class="sc">==</span> <span class="st">"Deir al Balah"</span>, ]</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>aoi<span class="sc">$</span>section_id <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(aoi)</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>aoi<span class="sc">$</span>bf_count <span class="ot">&lt;-</span> <span class="dv">0</span>L</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>aoi<span class="sc">$</span>tent_count <span class="ot">&lt;-</span> <span class="dv">0</span>L</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="count-buildings-and-tents-within-each-section" class="level2">
-<h2 class="anchored" data-anchor-id="count-buildings-and-tents-within-each-section">8. Count buildings and tents within each section</h2>
-<p>Count the buildings and tents locations intersecting each area-of-interest section. The total number of points and an indicative population are then calculated.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># number of buildings and tents per section</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (section <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(aoi)) {</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  aoi<span class="sc">$</span>bf_count[section] <span class="ot">&lt;-</span> <span class="fu">lengths</span>(<span class="fu">st_intersects</span>(aoi[section, ], bld_points))</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  aoi<span class="sc">$</span>tent_count[section] <span class="ot">&lt;-</span> <span class="fu">lengths</span>(<span class="fu">st_intersects</span>(aoi[section, ], tent_points))</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co"># clusterComposer runs best on less than 1000 buildings</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>aoi<span class="sc">$</span>tot_points <span class="ot">&lt;-</span> (aoi<span class="sc">$</span>bf_count <span class="sc">+</span> aoi<span class="sc">$</span>tent_count)</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co"># assuming 5 people per point just for testing purposes</span></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>aoi<span class="sc">$</span>tot_pop <span class="ot">&lt;-</span> aoi<span class="sc">$</span>tot_points <span class="sc">*</span> <span class="dv">5</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># save as gpkg</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">st_write</span>(dwellings,<span class="fu">paste0</span>(data_dir,cc_input_path,<span class="st">"dwelling_buffered_points.gpkg"</span>),<span class="at">delete_dsn=</span><span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="identify-and-divide-large-sections" class="level2">
-<h2 class="anchored" data-anchor-id="identify-and-divide-large-sections">9. Identify and divide large sections</h2>
-<p>Select sections containing more than 800 building or tent locations. Roads within and immediately around these sections are used as dividing lines.</p>
-<p>The road geometries and area boundaries are combined, noded, and polygonised to create smaller subsections.</p>
+<section id="select-area-for-the-sampling-frame" class="level2">
+<h2 class="anchored" data-anchor-id="select-area-for-the-sampling-frame">7. Select area for the sampling frame</h2>
+<p>While <code>clusterComposer</code> is still under development, we recommend generating sampling frames for specific areas and examine outputs before creating frames for large regions.</p>
+<p>Select the Deir al Balah area at administrative unit level 3 (ADM3).</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># split areas with more than 800 buildings/tents using roads, prior to running cluster composer</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>aoi_big <span class="ot">&lt;-</span> aoi[aoi<span class="sc">$</span>tot_points <span class="sc">&gt;</span> <span class="dv">800</span>, ]</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>roads_aoi <span class="ot">&lt;-</span> <span class="fu">st_intersection</span>(roads, <span class="fu">st_buffer</span>(aoi_big, <span class="dv">50</span>))</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>sub_sections <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">st_geometry</span>(roads_aoi), <span class="fu">st_geometry</span>(<span class="fu">st_boundary</span>(aoi_big)))</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>lines <span class="ot">&lt;-</span> <span class="fu">st_union</span>(sub_sections)</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>lines <span class="ot">&lt;-</span> <span class="fu">st_node</span>(lines)</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>poly_strata <span class="ot">&lt;-</span> <span class="fu">st_polygonize</span>(lines)</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>polygons <span class="ot">&lt;-</span> <span class="fu">st_collection_extract</span>(poly_strata, <span class="st">"POLYGON"</span>)</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>polygons <span class="ot">&lt;-</span> <span class="fu">st_cast</span>(polygons, <span class="st">"POLYGON"</span>)</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>polygons_sf <span class="ot">&lt;-</span> <span class="fu">st_as_sf</span>(polygons)</span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>polygons_sf <span class="ot">&lt;-</span> polygons_sf[<span class="sc">!</span><span class="fu">st_is_empty</span>(polygons_sf), ]</span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>polygons_sf <span class="ot">&lt;-</span> <span class="fu">st_make_valid</span>(polygons_sf)</span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>polygons_sf<span class="sc">$</span>area <span class="ot">&lt;-</span> <span class="fu">st_area</span>(polygons_sf)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<p>The above code creates lots of smaller polygons from the large sections. As the road network was used to split these areas, we now have some undesirable polygons, e.g.&nbsp;thin strips of land between a road edge and the neighbourhod boundary. So, next, we merge these merged into neighbouring polygons that share the longest boundary.</p>
-<p>The procedure is repeated until no polygons below the threshold remain or no further suitable merge can be made.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># merge small polys into neighbours</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>thresh <span class="ot">&lt;-</span> <span class="dv">50000</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">repeat</span> {</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  small_idx <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">as.numeric</span>(polygons_sf<span class="sc">$</span>area) <span class="sc">&lt;</span> thresh)</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">length</span>(small_idx) <span class="sc">==</span> <span class="dv">0</span>) {</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">break</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  merged_any <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> small_idx) {</span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    nbr_idx <span class="ot">&lt;-</span> <span class="fu">st_intersects</span>(polygons_sf[i, ], polygons_sf)[[<span class="dv">1</span>]]</span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    nbr_idx <span class="ot">&lt;-</span> <span class="fu">setdiff</span>(nbr_idx, i)</span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">length</span>(nbr_idx) <span class="sc">==</span> <span class="dv">0</span>) {</span>
-<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>      <span class="cf">next</span></span>
-<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>    shared_len <span class="ot">&lt;-</span> <span class="fu">sapply</span>(nbr_idx, <span class="cf">function</span>(j) {</span>
-<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>      shared <span class="ot">&lt;-</span> <span class="fu">st_intersection</span>(</span>
-<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>        <span class="fu">st_boundary</span>(<span class="fu">st_make_valid</span>(<span class="fu">st_geometry</span>(polygons_sf[i, ]))),</span>
-<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>        <span class="fu">st_boundary</span>(<span class="fu">st_make_valid</span>(<span class="fu">st_geometry</span>(polygons_sf[j, ])))</span>
-<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>      )</span>
-<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>      <span class="fu">sum</span>(<span class="fu">as.numeric</span>(<span class="fu">st_length</span>(shared)))</span>
-<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>    })</span>
-<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">max</span>(shared_len) <span class="sc">==</span> <span class="dv">0</span>) {</span>
-<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>      <span class="cf">next</span></span>
-<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a>    target <span class="ot">&lt;-</span> nbr_idx[<span class="fu">which.max</span>(shared_len)]</span>
-<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">st_geometry</span>(polygons_sf[target, ]) <span class="ot">&lt;-</span> <span class="fu">st_union</span>(</span>
-<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a>      <span class="fu">st_make_valid</span>(<span class="fu">st_geometry</span>(polygons_sf[target, ])),</span>
-<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a>      <span class="fu">st_make_valid</span>(<span class="fu">st_geometry</span>(polygons_sf[i, ]))</span>
-<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a>    polygons_sf <span class="ot">&lt;-</span> polygons_sf[<span class="sc">-</span>i, ]</span>
-<span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-38"><a href="#cb11-38" aria-hidden="true" tabindex="-1"></a>    merged_any <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
-<span id="cb11-39"><a href="#cb11-39" aria-hidden="true" tabindex="-1"></a>    <span class="cf">break</span></span>
-<span id="cb11-40"><a href="#cb11-40" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb11-41"><a href="#cb11-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-42"><a href="#cb11-42" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span>merged_any) <span class="cf">break</span></span>
-<span id="cb11-43"><a href="#cb11-43" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb11-44"><a href="#cb11-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-45"><a href="#cb11-45" aria-hidden="true" tabindex="-1"></a>polygons_sf <span class="ot">&lt;-</span> polygons_sf[<span class="sc">!</span><span class="fu">st_is_empty</span>(polygons_sf), ]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<p>The above code merges based on polygon area but this could be adapted to explicitly merge based on estimated population sizes of polygons.</p>
-</section>
-<section id="recalculate-section-counts" class="level2">
-<h2 class="anchored" data-anchor-id="recalculate-section-counts">10. Recalculate section counts</h2>
-<p>Count the building and tent locations contained in each polygon.</p>
-<p>The total number of points and the indicative population are recalculated for the new sections.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># count blds &amp; tents for new polygons</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>polygons_sf<span class="sc">$</span>section_id <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(polygons_sf)</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>polygons_sf<span class="sc">$</span>bf_count <span class="ot">&lt;-</span> <span class="dv">0</span>L</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>polygons_sf<span class="sc">$</span>tent_count <span class="ot">&lt;-</span> <span class="dv">0</span>L</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (section <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(polygons_sf)) {</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  polygons_sf<span class="sc">$</span>bf_count[section] <span class="ot">&lt;-</span> <span class="fu">lengths</span>(<span class="fu">st_intersects</span>(</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    polygons_sf[section, ],</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    bld_points</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  ))</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  polygons_sf<span class="sc">$</span>tent_count[section] <span class="ot">&lt;-</span> <span class="fu">lengths</span>(<span class="fu">st_intersects</span>(</span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    polygons_sf[section, ],</span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    tent_points</span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>  ))</span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="co"># clusterComposer runs best on less than 1000 buildings</span></span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>polygons_sf<span class="sc">$</span>tot_points <span class="ot">&lt;-</span> (polygons_sf<span class="sc">$</span>bf_count <span class="sc">+</span> polygons_sf<span class="sc">$</span>tent_count)</span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a><span class="co"># assuming 5 people per point just for testing purposes</span></span>
-<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>polygons_sf<span class="sc">$</span>tot_pop <span class="ot">&lt;-</span> polygons_sf<span class="sc">$</span>tot_points <span class="sc">*</span> <span class="dv">5</span></span>
-<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a><span class="co"># rename geometry col</span></span>
-<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(polygons_sf)[</span>
-<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">names</span>(polygons_sf) <span class="sc">==</span> <span class="fu">attr</span>(polygons_sf, <span class="st">"sf_column"</span>)</span>
-<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>] <span class="ot">&lt;-</span> <span class="st">"geom"</span></span>
-<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(polygons_sf, <span class="st">"sf_column"</span>) <span class="ot">&lt;-</span> <span class="st">"geom"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># test for Deir al Balah</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>aoi_initial <span class="ot">&lt;-</span> admin[admin<span class="sc">$</span>ADM3_EN <span class="sc">==</span> <span class="st">"Deir al Balah"</span>, ]</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>aoi_initial<span class="sc">$</span>section_id <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(aoi_initial)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="reassemble-the-area-of-interest" class="level2">
-<h2 class="anchored" data-anchor-id="reassemble-the-area-of-interest">11. Reassemble the area of interest</h2>
-<p>Retain the original sections containing no more than 800 points and combine them with the new subsections created from the larger areas.</p>
-<p>The section areas and identifiers are then recalculated.</p>
+<section id="create-suitable-sections-within-the-area-of-interest" class="level2">
+<h2 class="anchored" data-anchor-id="create-suitable-sections-within-the-area-of-interest">8. Create suitable sections within the area of interest</h2>
+<p>We now want to focus on creating reasonable areal units that <code>clusterComposer</code> can efficiently process.</p>
+<p>First, we count the dwelling locations intersecting each section within the area of interest. Note, this is just counting the number of dwelling locations not the number of housing units as we are more interested in the amount of polygons inside our large units, rather than population as it is the spatial processing that is computationally intensive.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># add to previous sections</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>aoi <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  aoi[</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    aoi<span class="sc">$</span>tot_points <span class="sc">&lt;=</span> <span class="dv">800</span>,</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">c</span>(<span class="st">"bf_count"</span>, <span class="st">"tent_count"</span>, <span class="st">"tot_points"</span>, <span class="st">"tot_pop"</span>)</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  ],</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  polygons_sf[, <span class="fu">c</span>(<span class="st">"bf_count"</span>, <span class="st">"tent_count"</span>, <span class="st">"tot_points"</span>, <span class="st">"tot_pop"</span>)]</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>aoi<span class="sc">$</span>area <span class="ot">&lt;-</span> <span class="fu">st_area</span>(aoi)</span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>aoi<span class="sc">$</span>section_id <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(aoi)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># omit dwellings with zero housing units</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>dwellings <span class="ot">&lt;-</span> dwellings[<span class="sc">!</span>dwellings<span class="sc">$</span>pop_building<span class="sc">==</span><span class="dv">0</span>,]</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co"># number of buildings and tents per section</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>aoi_initial<span class="sc">$</span>dwelling_count <span class="ot">&lt;-</span> <span class="fu">lengths</span>(sf<span class="sc">::</span><span class="fu">st_intersects</span>(aoi_initial, dwellings))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Plot the counts of dwellings across the units within the area of interest.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># look at column names</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(aoi_initial)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co"># plot using an appropriate column name</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(aoi_initial[,<span class="st">"dwelling_count"</span>],</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">pal =</span> <span class="cf">function</span>(n) <span class="fu">hcl.colors</span>(n, <span class="at">palette=</span><span class="st">"Terrain"</span>,<span class="at">rev=</span><span class="st">"TRUE"</span>),</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">main=</span><span class="st">"Counts of occupied dwellings per admin unit"</span>)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co"># we can look at the full list the counts of dwellings per section </span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(aoi_initial<span class="sc">$</span>dwelling_count)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="resources/gaza_dwellings_per_adminUnit.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>In this example, the range in counts of dwellings per section is 462 to 11,453.</p>
+<p>Next, we want to identify and divide large sections. Start by selecting sections containing more than 2000 dwelling locations and cut these up into smaller sections using roads data.</p>
+<p>To achieve this, the road geometries and area boundaries are combined, noded, and polygonised to create smaller subsections.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># we don't want to use all the roads for this step as this would create many very small sections so subset to major roads</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>roads_major <span class="ot">&lt;-</span> roads[roads<span class="sc">$</span>highway <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"trunk_link"</span>,<span class="st">"trunk"</span>,<span class="st">"tertiary_link"</span>,<span class="st">"tertiary"</span>,<span class="st">"secondary_link"</span>,<span class="st">"secondary"</span>,<span class="st">"primary_link"</span>,<span class="st">"primary"</span>,<span class="st">"motorway_link"</span>,<span class="st">"motorway"</span>),] </span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co"># split areas with more than 800 buildings/tents using roads, prior to running cluster composer</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>aoi_big <span class="ot">&lt;-</span> aoi_initial[aoi_initial<span class="sc">$</span>dwelling_count <span class="sc">&gt;</span> <span class="dv">2000</span>, ]</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>roads_aoi <span class="ot">&lt;-</span> <span class="fu">st_intersection</span>(roads_major, <span class="fu">st_buffer</span>(aoi_big, <span class="dv">50</span>))</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>sub_sections <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">st_geometry</span>(roads_aoi), <span class="fu">st_geometry</span>(<span class="fu">st_boundary</span>(aoi_big)))</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>lines <span class="ot">&lt;-</span> <span class="fu">st_union</span>(sub_sections)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>lines <span class="ot">&lt;-</span> <span class="fu">st_node</span>(lines)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>poly_strata <span class="ot">&lt;-</span> <span class="fu">st_polygonize</span>(lines)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>polygons <span class="ot">&lt;-</span> <span class="fu">st_collection_extract</span>(poly_strata, <span class="st">"POLYGON"</span>)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>polygons <span class="ot">&lt;-</span> <span class="fu">st_cast</span>(polygons, <span class="st">"POLYGON"</span>)</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>polygons_sf <span class="ot">&lt;-</span> <span class="fu">st_as_sf</span>(polygons)</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>polygons_sf <span class="ot">&lt;-</span> polygons_sf[<span class="sc">!</span><span class="fu">st_is_empty</span>(polygons_sf), ]</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>polygons_sf <span class="ot">&lt;-</span> <span class="fu">st_make_valid</span>(polygons_sf)</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>polygons_sf<span class="sc">$</span>area <span class="ot">&lt;-</span> <span class="fu">st_area</span>(polygons_sf)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>The above code creates lots of smaller polygons from the large sections. As the road network was used to split these areas, we now have some undesirable polygons, e.g.&nbsp;thin strips of land between a road edge and the neighbourhod boundary. So, next, we merge these into neighbouring polygons that share the longest boundary.</p>
+<p>The procedure is repeated until no polygons below a set threshold remain or no further suitable merge can be made. In this example, we set the threshold to be 50,000 m<sup>2</sup>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># set area threshold</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>thresh <span class="ot">&lt;-</span> <span class="dv">50000</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co"># merge small polys into neighbours</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="cf">repeat</span> {</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  small_idx <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">as.numeric</span>(polygons_sf<span class="sc">$</span>area) <span class="sc">&lt;</span> thresh)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">length</span>(small_idx) <span class="sc">==</span> <span class="dv">0</span>) {</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">break</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  merged_any <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> small_idx) {</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    nbr_idx <span class="ot">&lt;-</span> <span class="fu">st_intersects</span>(polygons_sf[i, ], polygons_sf)[[<span class="dv">1</span>]]</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    nbr_idx <span class="ot">&lt;-</span> <span class="fu">setdiff</span>(nbr_idx, i)</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">length</span>(nbr_idx) <span class="sc">==</span> <span class="dv">0</span>) {</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>      <span class="cf">next</span></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>    shared_len <span class="ot">&lt;-</span> <span class="fu">sapply</span>(nbr_idx, <span class="cf">function</span>(j) {</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>      shared <span class="ot">&lt;-</span> <span class="fu">st_intersection</span>(</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>        <span class="fu">st_boundary</span>(<span class="fu">st_make_valid</span>(<span class="fu">st_geometry</span>(polygons_sf[i, ]))),</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>        <span class="fu">st_boundary</span>(<span class="fu">st_make_valid</span>(<span class="fu">st_geometry</span>(polygons_sf[j, ])))</span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>      <span class="fu">sum</span>(<span class="fu">as.numeric</span>(<span class="fu">st_length</span>(shared)))</span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">max</span>(shared_len) <span class="sc">==</span> <span class="dv">0</span>) {</span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>      <span class="cf">next</span></span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>    target <span class="ot">&lt;-</span> nbr_idx[<span class="fu">which.max</span>(shared_len)]</span>
+<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>    <span class="fu">st_geometry</span>(polygons_sf[target, ]) <span class="ot">&lt;-</span> <span class="fu">st_union</span>(</span>
+<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a>      <span class="fu">st_make_valid</span>(<span class="fu">st_geometry</span>(polygons_sf[target, ])),</span>
+<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a>      <span class="fu">st_make_valid</span>(<span class="fu">st_geometry</span>(polygons_sf[i, ]))</span>
+<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a>    polygons_sf <span class="ot">&lt;-</span> polygons_sf[<span class="sc">-</span>i, ]</span>
+<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a>    merged_any <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
+<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">break</span></span>
+<span id="cb14-42"><a href="#cb14-42" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-44"><a href="#cb14-44" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span>merged_any) <span class="cf">break</span></span>
+<span id="cb14-45"><a href="#cb14-45" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-47"><a href="#cb14-47" aria-hidden="true" tabindex="-1"></a>polygons_sf <span class="ot">&lt;-</span> polygons_sf[<span class="sc">!</span><span class="fu">st_is_empty</span>(polygons_sf), ]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>The aim of this step is to reduce the number of annoying small polygons that are likely to contain very low populations by merging them with neighbouring units. For simplicity, polygons are selected for merging based on an area threshold.</p>
+<p>This step could be developed to play a more significant role in preparing the data whereby the above code could be adapted to allow merges based on dwelling (or population) counts. This could be an important addition if there are many sections with a low population because the sections we are preparing will be passed to clusterComposer for division into clusters/enumeration zones, and sections that are already small will remain unchanged. Merging them at this stage can therefore help avoid retaining unnecessarily small, low-population units in the final sampling frame.</p>
+<p>To complete the preparation of suitable sections within our area of interest, recalculate dwelling counts for newly formed sections and add these to the object containing the sections we did not split up.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># count dwelling locations for new polygons</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>polygons_sf<span class="sc">$</span>dwelling_count <span class="ot">&lt;-</span> <span class="fu">lengths</span>(sf<span class="sc">::</span><span class="fu">st_intersects</span>(polygons_sf, dwellings))</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># rename geometry col to match that of aoi</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(polygons_sf)[</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">names</span>(polygons_sf) <span class="sc">==</span> <span class="fu">attr</span>(polygons_sf, <span class="st">"sf_column"</span>)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>] <span class="ot">&lt;-</span> <span class="st">"geom"</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(polygons_sf, <span class="st">"sf_column"</span>) <span class="ot">&lt;-</span> <span class="st">"geom"</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="co"># add to previous sections</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>aoi <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>  aoi_initial[aoi_initial<span class="sc">$</span>dwelling_count <span class="sc">&lt;=</span> <span class="dv">2000</span>,<span class="st">"dwelling_count"</span>],</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>  polygons_sf[, <span class="st">"dwelling_count"</span>]</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>aoi<span class="sc">$</span>area <span class="ot">&lt;-</span> <span class="fu">st_area</span>(aoi)</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>aoi<span class="sc">$</span>section_id <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(aoi)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Plot the updated sections and their count of dwellings to compare with our plot above (noting the different colour scales).</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># plot using an appropriate column name</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(aoi[,<span class="st">"dwelling_count"</span>],</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">pal =</span> <span class="cf">function</span>(n) <span class="fu">hcl.colors</span>(n, <span class="at">palette=</span><span class="st">"Terrain"</span>,<span class="at">rev=</span><span class="st">"TRUE"</span>),</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">main=</span><span class="st">"Counts of occupied dwellings per section"</span>)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co"># we can look at the full list the counts of dwellings per section </span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(aoi<span class="sc">$</span>dwelling_count)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="resources/gaza_dwellings_per_section.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
 </div>
 </section>
-<section id="check-sections-with-low-populations" class="level2">
-<h2 class="anchored" data-anchor-id="check-sections-with-low-populations">12. Check sections with low populations</h2>
-<p>Identify sections whose indicative population is below the minimum cluster population of 150. <code>clusterComposer</code> will simply save these as individual</p>
+<section id="save-the-area-of-interest-sections-optional" class="level2">
+<h2 class="anchored" data-anchor-id="save-the-area-of-interest-sections-optional">9. Save the area of interest sections (optional)</h2>
+<p>Save the area of interest sections as a GeoPackage. The <code>st_write()</code> call is currently commented out. Remove the initial <code>#</code> when ready to write the file.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># note that several of these sections are below the minimum population per EZ of 150</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># the code above to split up areas could be based on population counts rather than size</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(aoi[aoi<span class="sc">$</span>tot_pop <span class="sc">&lt;</span> <span class="dv">150</span>, ]) <span class="co"># 19</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="save-the-area-of-interest-sections" class="level2">
-<h2 class="anchored" data-anchor-id="save-the-area-of-interest-sections">13. Save the area-of-interest sections</h2>
-<p>Save the completed Deir al Balah area-of-interest sections as a GeoPackage for use with <code>clusterComposer</code>.</p>
-<p>The <code>st_write()</code> call is currently commented out. Remove the initial <code>#</code> when ready to write the file.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># save the Areas of Interest</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co">#st_write(aoi,paste0(data_dir,cc_input_path,"aoi_DeiralBalah.gpkg"),delete_dsn=TRUE)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># save the Areas of Interest</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co">#st_write(aoi,paste0(data_dir,cc_input_path,"aoi_DeiralBalah.gpkg"),delete_dsn=TRUE)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="create-sampling-frame-from-clustercomposer" class="level2">
-<h2 class="anchored" data-anchor-id="create-sampling-frame-from-clustercomposer">14. Create sampling frame from <code>clusterComposer</code></h2>
+<h2 class="anchored" data-anchor-id="create-sampling-frame-from-clustercomposer">10. Create sampling frame from clusterComposer</h2>
+<p>In this example, we work with number of housing units and so this is the unit of measure for our population parameters. We set the target population per cluster/enumeration zone (<code>pop_per_EZ</code> parameter) to 150 housing units and we set our maximum and minimum population per cluster/enumeration zone to 200 and 100 housing units, respectively.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>ncores <span class="ot">&lt;-</span> parallel<span class="sc">::</span><span class="fu">detectCores</span>() <span class="sc">-</span> <span class="dv">1</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co"># run clusterComposer function</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">clusterComposer</span>(</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">aoi =</span> aoi,</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">bf_file_path =</span> <span class="fu">paste0</span>(data_dir, cc_input_path, <span class="st">"bld_tent_points.gpkg"</span>),</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">run_id =</span> <span class="st">"gaza_test_dab_20261119"</span>,</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">output_file_path =</span> <span class="fu">paste0</span>(data_dir, cc_output_path),</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">pop_per_EZ =</span> <span class="dv">250</span>,</span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">max_pop_per_EZ =</span> <span class="dv">350</span>,</span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">min_pop_per_EZ =</span> <span class="dv">150</span>,</span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_cores =</span> ncores,</span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">delete_temp_files =</span> <span class="cn">FALSE</span></span>
-<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>ncores <span class="ot">&lt;-</span> parallel<span class="sc">::</span><span class="fu">detectCores</span>() <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co"># run clusterComposer function</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">clusterComposer</span>(</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">aoi =</span> aoi,</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">bf_file_path =</span> <span class="fu">paste0</span>(data_dir, cc_input_path, <span class="st">"dwelling_buffered_points.gpkg"</span>),</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">run_id =</span> <span class="st">"gaza_dab_20261128_broadinitbuff"</span>,</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">output_file_path =</span> <span class="fu">paste0</span>(data_dir, cc_output_path),</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">pop_per_EZ =</span> <span class="dv">150</span>,</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">max_pop_per_EZ =</span> <span class="dv">200</span>,</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">min_pop_per_EZ =</span> <span class="dv">100</span>,</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_cores =</span> ncores,</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">initial_buffer_dist_max =</span> <span class="dv">50</span>,</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">initial_buffer_dist_min =</span> <span class="dv">50</span><span class="sc">/</span><span class="dv">16</span>,</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">delete_temp_files =</span> <span class="cn">FALSE</span></span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-</section>
-<section id="evaluating-results" class="level2">
-<h2 class="anchored" data-anchor-id="evaluating-results">15. Evaluating results</h2>
-</section>
-<section id="references" class="level2">
-<h2 class="anchored" data-anchor-id="references">References</h2>
-<p>State of Palestine Ministry of Planning and Administrative Development (PA MOP), Joint Research Centre (JRC), and United Nations Office for the Coordination of Humanitarian Affairs (OCHA). 2021. State of Palestine – Roads. Humanitarian Data Exchange. Updated 18 November 2021. Accessed November 2026. Dataset.</p>
+<p>Now we can read in the sampling frame and take a look at the results.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># read in the frame</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>sframe <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="fu">paste0</span>(data_dir, cc_output_path,<span class="st">"gaza_dab_20261128_broadinitbuff_clusters.gpkg"</span>))</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co"># the sframe has a column "pop" which in this example is number of housing units</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="co"># plot histogram of housing units per cluster</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(sframe<span class="sc">$</span>pop,<span class="at">xlab =</span> <span class="st">"Housing units per cluster"</span>,<span class="at">main =</span> <span class="st">"Histogram of housing units per cluster"</span>,<span class="at">breaks=</span><span class="dv">100</span>)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="dv">150</span>, <span class="at">col =</span> <span class="st">"red"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">200</span>), <span class="at">col =</span> <span class="st">"red"</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="co"># count how many clusters </span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(sframe) <span class="co"># total number of cluster</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="resources/gaza_hist_hu_per_clust.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>There are a total of 178 clusters (or enumeration zones) in the output sampling frame. The histogram of housing units per cluster shows that most clusters (72%) have a number of housing units within the desired range of 100-200. This is a great result but ideally we want the percentage of clusters meeting the desired range to be closer to 100%! Notably, there are two clusters with a very large number of housing units indicating that clusterComposer was not able to successfully split these further.</p>
+<p>Let’s categorise the number of housing units per cluster as low, within range or high, and then map the results.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># create a new column for the categories</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>sframe<span class="sc">$</span>pop_category <span class="ot">&lt;-</span> <span class="fu">cut</span>(</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  sframe<span class="sc">$</span>pop,</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">breaks =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, <span class="dv">100</span>, <span class="dv">200</span>, <span class="cn">Inf</span>),</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">right =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Below 100"</span>,<span class="st">"100–200"</span>,<span class="st">"Above 200"</span>)</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a><span class="co"># count clusters in the different categories</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(sframe<span class="sc">$</span>pop_category, <span class="at">useNA =</span> <span class="st">"ifany"</span>)</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a><span class="co"># map</span></span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(sframe[,<span class="st">"pop_category"</span>], <span class="at">main =</span> <span class="st">"Number of housing units per cluster"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="resources/gaza_hu_per_clust.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>From the map we can identify which clusters are outside of the desired range of housing units per cluster. Next, we would want to consider whether further splitting or merging of these clusters would be appropriate. We would also want to evaluate the boundaries and assess their suitability for survey field work and or census enumeration.</p>
+<p>This tutorial demonstrates how a sampling frame can be generated using dwelling points in the absence of accurate building footprints. As <code>clusterComposer</code> was developed to construct frames from building footprints, further work is needed to test and develop the approach to optimise creating clusters from building points.</p>
 
 
 </section>
@@ -993,8 +1067,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../../books/sampling-frames/data_processing_general.qmd" class="pagination-link" aria-label="Input Data">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Input Data</span>
+      <a href="../../books/sampling-frames/data_processing_general.qmd" class="pagination-link" aria-label="Getting started with clusterComposer">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Getting started with clusterComposer</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
