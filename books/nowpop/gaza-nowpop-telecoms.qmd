@@ -3,8 +3,8 @@ title: "Gaza NowPop - Telecoms"
 subtitle: "Population nowcasting based on privacy-preserving telecommunications data."
 author: "Doug Leasure"
 image: "resources/gaza-nowpop-telecoms/gaza-nowpop-telecoms-hero.webp"
-date: last-modified
-date-format: "D MMM YYYY, HH:mm:ss"
+date: "2026-11-16"
+date-format: "D MMM YYYY"
 format:
   html:
     link-external-newwindow: true

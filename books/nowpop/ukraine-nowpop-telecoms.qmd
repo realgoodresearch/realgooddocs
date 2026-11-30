@@ -3,8 +3,8 @@ title: "Ukraine NowPop - Telecoms advertising data"
 subtitle: "Monthly population stocks and flow estimates from telecom advertising data."
 author: "Edith Darin"
 image: "resources/ukraine-nowpop-telecoms/ukraine-nowpop-telecoms-hero.webp"
-date: last-modified
-date-format: "D MMM YYYY, HH:mm:ss"
+date: "2026-11-20"
+date-format: "D MMM YYYY"
 format:
   html:
     link-external-newwindow: true

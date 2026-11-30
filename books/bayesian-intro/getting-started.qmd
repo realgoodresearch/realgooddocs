@@ -1,8 +1,8 @@
 ---
 title: "Getting Started"
 subtitle: "Software and other preparations"
-date: last-modified
-date-format: "D MMM YYYY, HH:mm:ss"
+date: "2026-06-10"
+date-format: "D MMM YYYY"
 image: "resources/getting-started-hero.webp"
 format:
   html:

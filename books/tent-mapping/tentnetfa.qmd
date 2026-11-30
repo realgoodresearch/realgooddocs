@@ -2,9 +2,13 @@
 title: "TentNetFA: A convolutional neural network"
 subtitle: "Automated machine learning to extract tent points from satellite imagery."
 description: "TentNetFA maps likely tent locations from high-resolution satellite imagery."
+author:
+  - name: "Doug Leasure"
+  - name: "Jessica Rapson"
+  - name: "Karim Alaa El-Din"
 image: "resources/tentnetfa-slider-hero.png"
-date: last-modified
-date-format: "D MMM YYYY, HH:mm:ss"
+date: "2026-11-17"
+date-format: "D MMM YYYY"
 format:
   html:
     link-external-newwindow: true

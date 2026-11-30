@@ -4,8 +4,8 @@ subtitle: "Examples for Three Neighbourhoods in Guatemala City"
 description: "Explore how clusterComposer performs at creating sampling frames for different urban layouts and for different target clusters sizes. This chapter is in the style of a tutorial aimed at getting users started with creating frames."
 author: "Claire Dooley"
 image: "resources/cluster_composer_tutorial_getting_started_hero.png"
-date: last-modified
-date-format: "D MMM YYYY, HH:mm:ss"
+date: "2026-11-28"
+date-format: "D MMM YYYY"
 format:
   html:
     link-external-newwindow: true
