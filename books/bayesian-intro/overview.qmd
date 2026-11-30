@@ -3,8 +3,8 @@ title: "Bayesian Intro"
 subtitle: "An introduction to Bayesian statistics for applied research."
 author: "Doug Leasure"
 image: "resources/bayesian-intro-hero.webp"
-date: last-modified
-date-format: "D MMM YYYY, HH:mm:ss"
+date: "2026-02-26"
+date-format: "D MMM YYYY"
 ---
 ![](resources/bayesian-intro-hero.webp){fig-align="center" width="50%"}
 

@@ -4,8 +4,8 @@ subtitle: "Creating building footprint-like data from information on damaged bui
 description: "Where conventional building footprints do not adequately represent inhabited locations, additional data are needed to create accurate spatial sampling frames. This tutorial prepares an input dataset that reflects the current distribution of Gaza’s population, including people living in tents and areas affected by building damage or destruction. The resulting dataset is used with clusterComposer to generate a spatial sampling frame."
 image: "resources/data_processing_gaza_hero.png"
 author: "Claire Dooley"
-date: last-modified
-date-format: "D MMM YYYY, HH:mm:ss"
+date: "2026-11-28"
+date-format: "D MMM YYYY"
 format:
   html:
     link-external-newwindow: true

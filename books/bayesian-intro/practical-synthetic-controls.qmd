@@ -2,8 +2,8 @@
 title: "Practical Tutorial: Synthetic Controls"
 subtitle: "Assess treatment effects by comparing real history to an alternate reality without the treatment."
 author: "Doug Leasure"
-date: last-modified
-date-format: "D MMM YYYY, HH:mm:ss"
+date: "2026-02-26"
+date-format: "D MMM YYYY"
 image: "resources/practical-synthetic-controls-hero.webp"
 format:
   html:

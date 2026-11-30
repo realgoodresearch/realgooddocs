@@ -2,8 +2,8 @@
 title: "Practical Tutorial: Posteriors, Likelihoods, and Priors"
 subtitle: "Exploring how interactions between priors and likelihoods influence the posterior."
 author: "Doug Leasure"
-date: last-modified
-date-format: "D MMM YYYY, HH:mm:ss"
+date: "2026-06-09"
+date-format: "D MMM YYYY"
 image: "resources/practical-posteriors-likelihoods-priors-hero.webp"
 format:
   html:

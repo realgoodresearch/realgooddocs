@@ -2,8 +2,8 @@
 title: "Practical Tutorial: Gaussian Linear Regression"
 subtitle: "Adding a deterministic component to our stochastic model of the mean."
 author: "Doug Leasure"
-date: last-modified
-date-format: "D MMM YYYY, HH:mm:ss"
+date: "2026-06-11"
+date-format: "D MMM YYYY"
 image: "resources/practical-gaussian-linear-regression-hero.webp"
 format:
   html:

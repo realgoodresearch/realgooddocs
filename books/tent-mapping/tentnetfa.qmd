@@ -7,8 +7,8 @@ author:
   - name: "Jessica Rapson"
   - name: "Karim Alaa El-Din"
 image: "resources/tentnetfa-slider-hero.png"
-date: last-modified
-date-format: "D MMM YYYY, HH:mm:ss"
+date: "2026-11-17"
+date-format: "D MMM YYYY"
 format:
   html:
     link-external-newwindow: true
